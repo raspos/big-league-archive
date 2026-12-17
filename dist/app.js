@@ -31,26 +31,93 @@
   Object.assign(window.ArchiveUI,{external,searchMatches,shortDate,icon});
   const allPlayers=players.concat(dir.only());
   const decades=[1990,2000,2010,2020];
-  let timeFilter='전체';
+  const moments=players.flatMap(p=>{
+    const {date,title,story,source}=p;
+    const label=({'www.mlb.com':'MLB.com','baseballsavant.mlb.com':'Baseball Savant','www.yna.co.kr':'연합뉴스','www.baseball-reference.com':'Baseball-Reference'})[new URL(source).hostname]||'기록 원문';
+    return [{date,title,story,source,label},...(window.MILESTONES[p.id]||[])].map(scene=>({...scene,p,era:Math.floor(+scene.date.slice(0,4)/10)*10}));
+  }).sort((a,b)=>a.date.localeCompare(b.date));
+  const countFor=p=>1+(window.MILESTONES[p.id]?.length||0);
+  const historyURL=(p,d)=>'#history'+(p||d?'/'+(p?.id||'all'):'')+(d?'/'+d:'');
+  function historyPage(id,decade){
+    const focus=players.find(p=>String(p.id)===id);
+    const byPlayer=focus?moments.filter(m=>m.p===focus):moments;
+    const era=decades.find(d=>d===Number(decade)&&byPlayer.some(m=>m.era===d));
+    const matches=era?byPlayer.filter(m=>m.era===era):byPlayer;
+    const years=[...new Set(matches.map(m=>m.date.slice(0,4)))];
+    const shownFor=p=>moments.filter(m=>m.p===p&&(!era||m.era===era)).length;
+    const filters=[undefined,...decades].map(d=>{
+      const count=d?byPlayer.filter(m=>m.era===d).length:byPlayer.length;
+      const label=`${d?d+'년대':'전체'} <b>${count}</b>`;
+      return count?`<a href="${historyURL(focus,d)}" class="tab${d===era?' active':''}" ${d===era?'aria-current="page"':''}>${label}</a>`:`<span class="tab" aria-disabled="true">${label}</span>`;
+    }).join('');
+    const row=({date,title,story,p,source,label})=>`<article class="scene">
+      <a class="scene-photo" href="#player/${p.id}" aria-label="${h(p.name)} 선수 기록"><img src="${dir.uri(p)}" alt="" loading="lazy"></a>
+      <div class="scene-body"><div class="scene-by"><time datetime="${date}">${shortDate(date)}</time>${playerLink(p)}<span>${h(p.position)}</span></div>
+      <h3>${h(title)}</h3><p>${h(story)}</p><div class="scene-links">${external(source,label+' ↗')}${!focus&&countFor(p)>1?`<a href="${historyURL(p)}">${p.name}의 ${countFor(p)}장면 →</a>`:''}</div></div></article>`;
+    main.innerHTML=`<div class="shell page chronicle">
+      ${pageHead('Major league timeline','역사 연표',`1994년 박찬호의 첫 등판부터 메이저리거 ${players.length}명의 발자취를 ${moments.length}개 장면으로 엮었습니다. 날짜는 경기 현지 기준입니다.`)}
+      <div class="time-picks"><span>선수별로 이어 보기</span>${players.filter(p=>countFor(p)>2).map(p=>`<a href="${historyURL(p)}" ${p===focus?'aria-current="page"':''}><img src="${dir.uri(p)}" alt="">${p.name}</a>`).join('')}</div>
+      <div class="time-toolbar"><nav class="tabs" aria-label="연표 연대">${filters}</nav><label class="field">선수<select id="time-player"><option value="">선수 전체</option>${players.filter(shownFor).sort((a,b)=>a.name.localeCompare(b.name,'ko')).map(p=>`<option value="${p.id}" ${p===focus?'selected':''}>${p.name} (${shownFor(p)})</option>`).join('')}</select></label></div>
+      <div class="time-result" aria-live="polite"><span>${focus?focus.name+' · ':''}${era?era+'년대':'전체 연대'} <b>${matches.length}개 장면</b></span>${focus||era?'<a href="#history">필터 초기화 ×</a>':''}</div>
+      <div class="chronology">${years.map(year=>`<section class="year-group"><h2>${year}</h2><div>${matches.filter(m=>m.date.startsWith(year)).map(row).join('')}</div></section>`).join('')}</div>
+    </div>`;
+    main.querySelector('#time-player').addEventListener('change',e=>{
+      const player=players.find(p=>String(p.id)===e.target.value);
+      location.hash=historyURL(player,era);
+    });
+  }
+  const turnIcon=side=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${side<0?'M14 6l-6 6 6 6':'M10 6l6 6-6 6'}"/></svg>`;
+  function gallery(){
+    let index=0;
+    const panel=main.querySelector('.gallery');
+    const renderPortrait=()=>{
+      const p=players[index],art=dir.art(p);
+      const jump=panel.querySelector('.portrait-link');
+      jump.href='#player/'+p.id;
+      jump.setAttribute('aria-label',p.name+' 선수 기록 열기');
+      jump.innerHTML=`<img src="${dir.uri(p)}" alt="${h(art.scene)} · ${art.club} ${art.no}번 헌정화" fetchpriority="high" width="1448" height="1086">`;
+      panel.querySelector('.portrait-meta').innerHTML=`<span class="uniform">#${art.no}</span><a href="#player/${p.id}"><strong>${p.name}</strong><span lang="en">${h(p.en)}</span><small>${art.year} · ${h(art.club)}</small></a>`;
+      panel.querySelector('.folio').innerHTML=`${String(index+1).padStart(2,'0')} <span>/ ${players.length}</span>`;
+    };
+    panel.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{
+      index=(index+Number(b.dataset.step)+players.length)%players.length;
+      renderPortrait();
+    }));
+    renderPortrait();
+  }
   function home(){
     const park=selected('parkch01');
     const choo=selected('choosh01');
     const cards=[['choosh01','추신수','218홈런을 남긴 왼손 타자'],['ryuhy01','류현진','평균자책점 2.32로 마친 2019년'],['kimby01','김병현','애리조나의 가을을 지킨 잠수함']];
     const metrics=[
-      ['group',players.length,'명','빅리그에 선 선수','#players'],
+      ['group',players.length,'명','MLB 정규시즌 출전','#players'],
       ['ball',stats(park).career.W,'승','박찬호 통산 승리','#player/'+park.id],
       ['bat',stats(choo).career.HR,'홈런','추신수 통산 홈런','#player/'+choo.id],
-      ['money','$130M','','추신수 · 텍사스 7년 계약','#player/'+choo.id+'/salary']
+      ['money','$130M','','추신수 텍사스 7년 계약','#player/'+choo.id+'/salary']
     ];
-    main.innerHTML=`<section class="hero"><div class="shell hero-inner"><div class="hero-copy"><div class="eyebrow">KOREAN MAJOR LEAGUERS</div><h1><span>코리안</span><span>메이저리거<i>.</i></span></h1><p>1994년, 박찬호가 던진 첫 공.<br>그보다 먼저 미국에 건너간 선수들부터 오늘의 메이저리거까지, 그들의 도전을 기록합니다.</p><div class="hero-ctas"><a class="btn" href="#players">${icon('book')}선수 도감 보기</a><a class="btn alt" href="#history">${icon('time')}연표 보기</a></div><a class="farm-shortcut" href="#players/minors">마이너리그 출전·MLB 미출전 ${dir.only().length}명 보기 →</a></div><a class="hero-art" href="#player/${park.id}" aria-label="박찬호 선수 기록 열기"><img src="./assets/hero-park.webp" alt="공을 쥐고 마운드에 선 다저스 시절 박찬호를 그린 헌정 일러스트" width="1448" height="1086" fetchpriority="high"><div class="plate"><div><strong>박찬호</strong><small>CHAN HO PARK</small></div><span class="plate-code">LOS ANGELES · #61</span></div></a></div></section>
+    main.innerHTML=`<section class="hero"><div class="shell hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow" lang="en">Korean Major Leaguers</div>
+          <h1><span>코리안</span><span>메이저리거<i>.</i></span></h1>
+          <p>1994년, 박찬호가 다저스타디움 마운드에 섰습니다.<br>그보다 먼저 미국으로 건너간 선수들부터<br class="wide-break"> 오늘의 메이저리거까지, 그들의 도전을 기록합니다.</p>
+          <div class="hero-ctas"><a class="btn" href="#players">${icon('book')}선수 도감 보기</a><a class="btn alt" href="#history">${icon('time')}역사 연표</a></div>
+          <a class="farm-shortcut" href="#players/minors">마이너리그 출전 · MLB 미출전 ${dir.only().length}명 ${turnIcon(1)}</a>
+        </div>
+        <section class="gallery" aria-label="메이저리거 30인 헌정화" aria-roledescription="슬라이드 모음">
+          <a class="portrait-link"></a>
+          <div class="portrait-bottom"><div class="portrait-meta" aria-live="polite" aria-atomic="true"></div>
+            <div class="gallery-controls"><span class="folio"></span>
+              <button type="button" aria-label="이전 선수" data-step="-1">${turnIcon(-1)}</button>
+              <button type="button" aria-label="다음 선수" data-step="1">${turnIcon(1)}</button>
+            </div>
+          </div>
+        </section>
+      </div></section>
+
       <div class="metric-bar"><div class="shell metrics">${metrics.map(([i,val,unit,label,url])=>`<a class="metric" href="${url}"><span class="metric-icon">${icon(i)}</span><span><span class="metric-value">${val}<small>${unit}</small></span><span class="metric-label">${label}</span></span></a>`).join('')}</div></div>
       <section class="shell section"><div class="section-heading"><div><div class="kicker">PLAYER SPOTLIGHT</div><h2>기억할 선수들</h2></div><a class="quiet-link" href="#players">${icon('grid')}선수 전체 보기</a></div><div class="card-grid">${cards.map(([key,name,line])=>{const p=selected(key);return `<a href="#player/${p.id}" class="player-card"><div class="art-box"><img src="./assets/${art[key]}.webp" alt="${name} 헌정 일러스트" loading="lazy" width="724" height="724"><span class="club-tag">${h(p.club)}</span></div><div class="card-info"><div class="card-head">${p.debut.slice(0,4)} — ${stats(p).through}</div><div class="card-name"><b>${name}</b><span lang="en">${h(p.en)}</span></div><p>${line}</p></div></a>`}).join('')}</div></section>
-      <div class="shell explore"><a href="#minors">마이너 출전 명단과 출처 ↗</a><a href="#salary/audit">연봉 정정 전후 비교 ↗</a><a href="#salary/trace">연봉 17건 원출처 추적 ↗</a><a href="#sheet">30인 일러스트 검수 시트 ↗</a></div><section class="home-list"><div class="shell"><div><div class="kicker">ON THIS FIELD</div><h2 class="section-title">빅리그의 한 장면</h2><a href="#history" class="quiet-link">연표 전체 보기</a></div><div>${[park,selected('kooda01'),selected('kimha01')].map(p=>`<a class="entry" href="#player/${p.id}"><time>${shortDate(p.date)}</time><strong>${h(p.title)}</strong><small>${h(p.name)}</small></a>`).join('')}</div></div></section>`;
-  }
-  function historyPage(){
-    const matches=players.filter(p=>timeFilter==='전체'||Math.floor(Number(p.date.slice(0,4))/10)*10===Number(timeFilter)).sort((a,b)=>a.date.localeCompare(b.date));
-    main.innerHTML=`<div class="shell page">${pageHead('The timeline','역사 연표','첫 등판과 끝내기 안타, 우승을 결정한 아웃까지. 선수마다 한 장면을 골라 미국 현지 날짜순으로 엮었습니다.')}<div class="tabs" aria-label="연표 연대">${['전체',...decades].map(k=>`<button class="tab ${String(k)===timeFilter?'active':''}" type="button" aria-pressed="${String(k)===timeFilter}" data-era="${k}">${k==='전체'?k:k+'년대'}</button>`).join('')}</div><div class="timeline">${matches.map(p=>`<article class="moment"><time datetime="${p.date}">${shortDate(p.date)}</time><div><span class="note">${playerLink(p)} · ${h(p.position)}</span><h2>${h(p.title)}</h2><p>${h(p.story)}</p><span class="note">${external(p.source,'장면 출처')}</span></div></article>`).join('')}</div></div>`;
-    main.querySelectorAll('[data-era]').forEach(b=>b.addEventListener('click',()=>{timeFilter=b.dataset.era;historyPage();main.querySelector('.tab.active').focus({preventScroll:true})}));
+      <div class="shell explore"><a href="#minors">마이너 출전 명단과 출처 ↗</a><a href="#salary/audit">연봉 정정 전후 비교 ↗</a><a href="#salary/trace">연봉 17건 원출처 추적 ↗</a><a href="#sheet">30인 일러스트 검수 시트 ↗</a></div><section class="home-list"><div class="shell"><div><div class="kicker">ON THIS FIELD</div><h2 class="section-title">그날의 기록</h2><a href="#history" class="quiet-link">${moments.length}개 장면 전체 보기 →</a></div><div>${[park,selected('kooda01'),selected('kimha01')].map(p=>`<a class="entry" href="#history/${p.id}"><time>${shortDate(p.date)}</time><strong>${h(p.title)}</strong><small>${h(p.name)}</small></a>`).join('')}</div></div></section>`;
+    gallery();
   }
   function profile(p,tab){
     const s=stats(p),pitch=s.role==='pitching',salary=pay(p),photo=art[p.br];
@@ -58,7 +125,7 @@
     const fields=pitch?[['G','경기'],['W','승'],['L','패'],['ERA','평균자책점'],['IP','이닝'],['SO','탈삼진'],['SV','세이브']]:[['G','경기'],['AB','타수'],['H','안타'],['HR','홈런'],['RBI','타점'],['AVG','타율'],['OPS','OPS']];
     const cell=v=>typeof v==='number'?v.toLocaleString('en-US'):v??'—';
     const salariesAt=year=>{const found=salary.annual.filter(a=>a.year===year);return found.length?`<a href="#player/${p.id}/salary" class="salary-peek" aria-label="${year}년 연봉 상세">${found.map(window.PayUI.figures).join("")}</a>`:"미확인"};
-    const table=`<div class="story"><time>${shortDate(p.date)}</time><h3>${h(p.title)}</h3><p>${h(p.story)}</p><span class="note">${external(p.source,'이 장면의 출처')}</span></div><h2 class="section-title">시즌별 ${pitch?'투구':'타격'} 기록</h2><p class="note">MLB 정규시즌 · 미국 달러 기준. 이적 시즌의 경기 기록은 해당 연도 합계입니다. 연봉의 계약 조건과 적용 기간은 연봉·계약 탭에서 볼 수 있습니다.</p><div class="data-wrap" tabindex="0" role="region" aria-label="시즌별 기록, 가로 스크롤"><table class="data-table"><thead><tr><th scope="col" class="left">시즌</th><th scope="col" class="left">구단</th>${fields.map(f=>`<th scope="col">${f[1]}</th>`).join('')}<th scope="col">금액 구분 · 시즌 연봉</th></tr></thead><tbody>${s.seasons.map(r=>`<tr><th scope="row" class="left">${r.year}</th><td class="left">${h(r.team)}</td>${fields.map(f=>`<td>${cell(r[f[0]])}</td>`).join('')}<td>${salariesAt(r.year)}</td></tr>`).join('')}</tbody><tfoot><tr><td class="left">통산</td><td class="left">${s.seasons.length}시즌</td>${fields.map(f=>`<td>${cell(s.career[f[0]])}</td>`).join('')}<td>—</td></tr></tfoot></table></div>`;
+    const table=`<div class="story"><time>${shortDate(p.date)}</time><h3>${h(p.title)}</h3><p>${h(p.story)}</p><span class="note">${external(p.source,'이 장면의 출처')}<a class="story-more" href="${historyURL(p)}">${p.name} 연표 · ${countFor(p)}개 장면 →</a></span></div><h2 class="section-title">시즌별 ${pitch?'투구':'타격'} 기록</h2><p class="note">MLB 정규시즌 · 미국 달러 기준. 이적 시즌의 경기 기록은 해당 연도 합계입니다. 연봉의 계약 조건과 적용 기간은 연봉·계약 탭에서 볼 수 있습니다.</p><div class="data-wrap" tabindex="0" role="region" aria-label="시즌별 기록, 가로 스크롤"><table class="data-table"><thead><tr><th scope="col" class="left">시즌</th><th scope="col" class="left">구단</th>${fields.map(f=>`<th scope="col">${f[1]}</th>`).join('')}<th scope="col">금액 구분 · 시즌 연봉</th></tr></thead><tbody>${s.seasons.map(r=>`<tr><th scope="row" class="left">${r.year}</th><td class="left">${h(r.team)}</td>${fields.map(f=>`<td>${cell(r[f[0]])}</td>`).join('')}<td>${salariesAt(r.year)}</td></tr>`).join('')}</tbody><tfoot><tr><td class="left">통산</td><td class="left">${s.seasons.length}시즌</td>${fields.map(f=>`<td>${cell(s.career[f[0]])}</td>`).join('')}<td>—</td></tr></tfoot></table></div>`;
     main.innerHTML=`<div class="shell page"><a class="back" href="#players">선수 도감</a><div class="profile-top"><div><div class="eng">${h(p.en)}</div><h1 class="profile-title">${h(p.name)}</h1><b>${h(p.position)}</b><p class="note">${shortDate(p.debut)} 데뷔 · ${h(p.debutTeam)}</p><p class="portrait-info">${dir.art(p).year} ${dir.art(p).club} · #${dir.art(p).no} &nbsp; / &nbsp; ${dir.art(p).hand}</p><a href="#sheet" class="quiet-link">30인 일러스트와 참고 자료 →</a></div>${photo?`<button type="button" class="open-art" aria-label="${p.name} 일러스트 확대"><img class="profile-art" alt="${p.name} 헌정 일러스트" src="./assets/${photo}.webp"></button>`:''}</div><div class="key-stats">${[...keys.map(([key,label])=>[cell(s.career[key]),label]),[s.bwar.toFixed(1),'통산 bWAR']].map(([val,label])=>`<div class="key-stat"><b>${val}</b><small>${label}</small></div>`).join('')}</div><div class="tabs" aria-label="선수 기록 보기"><a class="tab ${!['salary','minors'].includes(tab)?'active':''}" href="#player/${p.id}" ${!['salary','minors'].includes(tab)?'aria-current="page"':''}>MLB 기록</a><a href="#player/${p.id}/minors" class="tab ${tab==='minors'?'active':''}" ${tab==='minors'?'aria-current="page"':''}>마이너리그</a><a class="tab ${tab==='salary'?'active':''}" href="#player/${p.id}/salary" ${tab==='salary'?'aria-current="page"':''}>연봉·계약</a></div>${tab==='salary'?window.PayUI.profileSalary(p):tab==='minors'?dir.farmTables(p):table}<div class="source-links">${external(s.bref,'Baseball-Reference 선수 원장')}${external(s.source,'MLB 공식 기록')}<a href="#sources">수록 기준</a></div></div>`;
     main.querySelector('.open-art')?.addEventListener('click',()=>{
       const dialog=document.createElement('dialog');
@@ -83,12 +150,19 @@
     if(route==='minors')dir.register();
     if(route==='records')window.ArchiveLedger.recordsPage();
     if(route==='salary'){window.PayUI.page(bits[1],bits[2],bits[3]);if(bits[1]==='audit')title='연봉 정정 전후 비교표';if(bits[1]==='review')title='미확인 연봉 재검증';if(bits[1]==='followup')title='연봉 22건 추가 조사';if(bits[1]==='trace')title='연봉 17건 원출처 추적'}
-    if(route==='history')historyPage();
+    if(route==='history'){historyPage(bits[1],bits[2]);const current=players.find(p=>String(p.id)===bits[1]);if(current)title=current.name+' · 역사 연표'}
     if(route==='sources')sources();
     if(route==='player'){const p=allPlayers.find(p=>String(p.id)===bits[1]);if(p){if(p.only)dir.farmProfile(p);else profile(p,bits[2]);title=p.name}else{dir.browse();title=pageNames.players}}
     document.title=`${title} | 빅리그 아카이브`;
     document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page===(['player','minors','sheet'].includes(route)?'players':route))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    main.querySelectorAll('.tabs a.active').forEach(a=>a.setAttribute('aria-current','page'));
+    if(prev==='history'&&route==='history'){
+      const active=document.activeElement;
+      const nextFocus=active===document.body&&main.dataset.player!==(bits[1]||'')?'#time-player':'.time-toolbar .active';
+      main.querySelector(nextFocus)?.focus({preventScroll:true});
+    }
     main.dataset.route=route;
+    if(route==='history'&&prev==='history'&&window.scrollY<main.querySelector('.time-toolbar').offsetTop)return;
     if(route==='player'&&prev==='player'&&main.dataset.player===bits[1])main.querySelector('.tabs')?.scrollIntoView({block:'start'});else window.scrollTo({top:0,behavior:'instant'});
     main.dataset.player=bits[1]||'';
   }
@@ -100,6 +174,10 @@
   found.addEventListener('click',e=>{if(e.target.closest('a'))dlg.close()});
   query.addEventListener('input',showMatches);
   document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView()});
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.target.matches('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;
+    e.preventDefault();document.getElementById('search-open').click();
+  });
   window.addEventListener('hashchange',render);render();
 })();
 

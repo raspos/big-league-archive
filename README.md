@@ -3,6 +3,8 @@
 한국 야구에서 성장해 미국 프로야구에 도전한 선수들의 기록을 담았습니다. 2026년 12월 17일 기준입니다.
 
 - [빅리그 아카이브](https://mlb.databrew.co.kr/)에는 MLB 정규시즌에 출전한 30명과 미국 산하 팀 정규시즌에서 출전이 확인된 MLB 미출전 선수 65명이 있습니다.
+- [역사 연표](https://mlb.databrew.co.kr/#history)는 1994~2026년의 54개 장면을 담습니다. [박찬호](https://mlb.databrew.co.kr/#history/120221), [추신수](https://mlb.databrew.co.kr/#history/425783), [류현진](https://mlb.databrew.co.kr/#history/547943)은 각 4개, 다른 선수들은 1~2개씩 수록했습니다. 연대와 선수를 선택하면 주소에 필터가 남아 같은 화면을 공유할 수 있습니다.
+- 홈의 화살표로 30인 헌정화를 넘겨보거나 그림을 눌러 선수 기록으로 이동할 수 있습니다. 검색 단축키는 `/`입니다.
 - [마이너 출전 명단](https://mlb.databrew.co.kr/#minors)은 기존 MLB 선수 중 28명을 포함한 93명의 팀별 기록과 자료를 연결합니다.
 - [연봉 장부](https://mlb.databrew.co.kr/#salary)와 [첫 판과의 비교](https://mlb.databrew.co.kr/#salary/audit)는 138개 선수·시즌의 금액과 근거를 담습니다. 주요 계약은 별도 표에서 볼 수 있습니다.
 - [원출처 추적 17건](https://mlb.databrew.co.kr/#salary/trace)에서 서재응의 2002년 MLB 등록 요율을 추가로 확인했습니다. [배지환 2026년 급여](https://mlb.databrew.co.kr/#salary/trace/678225/2026)는 연감의 정의와 기재액, 보관본과 다른 계약 사례를 비교했습니다. 90만 달러의 원출처는 미확인입니다.
