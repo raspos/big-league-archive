@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c32">
+<title>빅리그 아카이브 | 코리안 메이저리거</title>
+<meta name="description" content="한국 야구에서 성장해 미국 프로야구에 도전한 선수들의 헌정 아카이브. MLB·마이너리그 기록, 연봉과 계약을 살펴보세요.">
+<link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<script src="./early.js" defer></script><script src="./later.js" defer></script><script src="./stats.js" defer></script><script src="./salary.js" defer></script><script src="./ledger.js" defer></script><script src="./portraits.js" defer></script><script src="./minors.js" defer></script><script src="./directory.js" defer></script><script src="./pay-ui.js" defer></script><script src="./app.js" defer></script>
+<link rel="stylesheet" href="./edition.css"></head>
+<body data-start="minors">
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="mast"><div class="shell mast-inner">
+<a class="brand" href="#home" aria-label="빅리그 아카이브 홈"><img src="./assets/mark.svg" width="39" height="39" alt=""><span>빅리그 아카이브</span></a>
+<nav aria-label="주요 메뉴"><a href="#home" data-page="home">홈</a><a href="#players" data-page="players">선수 도감</a><a href="#records" data-page="records">기록실</a><a href="#salary" data-page="salary">연봉 장부</a><a href="#history" data-page="history">연표</a></nav>
+<button type="button" id="search-open" class="search-open" aria-label="선수 검색 열기" title="선수 검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<noscript><section class="shell page"><h1>코리안 메이저리거</h1><p>선수 도감과 연봉 장부를 보려면 자바스크립트를 켜주세요.</p><a href="https://www.baseball-reference.com/bio/South-Korea_born.shtml">Baseball-Reference 한국 출생 선수 기록</a></section></noscript>
+<footer><div class="shell foot-inner"><a href="#home" class="brand"><img src="./assets/mark.svg" width="28" height="28" alt=""><span>빅리그 아카이브</span></a><div class="foot-right"><span>Korean Major Leaguers Archive</span><a href="#sheet">30인 일러스트</a><a href="#sources">자료와 수록 기준</a></div></div></footer>
+<dialog id="search-dialog"><div class="dialog-head"><strong>선수 검색</strong><button type="button" id="search-close" aria-label="검색 닫기">×</button></div><label class="input-wrap"><span aria-hidden="true">⌕</span><input id="global-query" type="search" placeholder="한글 또는 영문 선수 이름" aria-label="선수 이름"></label><div id="found" class="found"></div></dialog>
+</body></html>
