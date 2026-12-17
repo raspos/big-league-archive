@@ -2,7 +2,13 @@
   'use strict';
   const labels={base:'계약상 기본급',rate:'MLB 등록 시 풀시즌 환산액',ledger:'연봉 장부액',adjusted:'단축 시즌 조정액'};
   const amountKeys=Object.keys(labels), ui=()=>window.ArchiveUI;
-  const links=r=>(r.sources||[]).filter(s=>s.url).map(s=>ui().external(s.url,s.label||new URL(s.url).hostname)).join(' ');
+  function evidence(sources,context){
+    const refs=(sources||[]).filter(s=>s.url);
+    if(!refs.length)return '자료 없음';
+    const {external,h}=ui();
+    const count=`근거 ${refs.length}개`;
+    return `<details class="pay-sources"><summary aria-label="${h(context)} ${count}">${count}</summary><div class="evidence">${refs.map(s=>external(s.url,s.label||new URL(s.url).hostname)).join(' ')}</div></details>`;
+  }
   function items(r){
     const out=amountKeys.filter(k=>Number.isFinite(r[k])).map(k=>[k,k==='rate'&&r.rateLabel?r.rateLabel:k==='ledger'&&r.ledgerLabel?r.ledgerLabel:k==='base'&&r.year===2020?'계약상 기본급 · 162경기':labels[k],r[k]]);
     for(const item of (r.extra||[]))out.push(['extra',item.label,item.amount]);
@@ -26,14 +32,14 @@
       const cells=[`${playerOnly?'':playerLink(r.player)+' '}<strong>${h(period)}</strong><small>${h(r.team)}</small>`];
       if(review&&!trace)cells.push(figures(followup?r.followup:r.review));
       else if(audit&&!trace)cells.push(r.before===undefined?'기존 행 없음':usd(r.before));
-      cells.push(contract?`<b>${usd(r.amount)}</b>`:figures(r),(review?`<b class="review-status ${r.base!=null||r.rate!=null?'verified':''}">${r.base!=null?'기본급 확인':r.rate!=null?(r.verdict|| (r.rateLabel?'공개 연봉표 연간액':'MLB 연간액 확인')):'미확인 유지'}</b>`:'')+(trace?`${h(r.trace.note)}<details class="trace-prev"><summary>이전 조사 근거</summary>${h(r.trace.previousNote)}</details>`:h(r.note))+(r.breakdown&&!playerOnly&&!review?' <a href="#salary/followup/'+r.player.id+'/'+r.year+'">산정 근거 자세히 보기 →</a>':''),`<div class="evidence">${links(r)}</div>`);
+      cells.push(contract?`<b>${usd(r.amount)}</b>`:figures(r),(review?`<b class="review-status ${r.base!=null||r.rate!=null?'verified':''}">${r.base!=null?'기본급 확인':r.rate!=null?(r.verdict|| (r.rateLabel?'공개 연봉표 연간액':'MLB 연간액 확인')):'미확인 유지'}</b>`:'')+(trace?`${h(r.trace.note)}<details class="trace-prev"><summary>이전 조사 근거</summary>${h(r.trace.previousNote)}</details>`:h(r.note))+(r.breakdown&&!playerOnly&&!review?' <a href="#salary/followup/'+r.player.id+'/'+r.year+'">산정 근거 자세히 보기 →</a>':''),evidence(r.sources,[r.player?.name,period,r.team].filter(Boolean).join(' ')));
       return `<tr>${cells.map((c,i)=>i?`<td data-col="${heads[i]}">${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`;
     }).join('')}</tbody></table></div>`;
   }
   function explainer(row, expanded=false){
     if (!row?.breakdown) return "";
     const {title,intro,sections}=row.breakdown, {h}=ui();
-    const parts=sections.map(([heading,body,refs])=>`<section><h4>${h(heading)}</h4><p>${h(body)}</p><div class="evidence">${links({sources:refs.map(i=>row.sources[i])})}</div></section>`);
+    const parts=sections.map(([heading,body,refs])=>`<section><h4>${h(heading)}</h4><p>${h(body)}</p>${evidence(refs.map(i=>row.sources[i]),heading)}</section>`);
     return `<details class="salary-case"${expanded?" open":""}><summary>${h(title)}</summary><div><p>${h(intro)}</p>${parts.join("")}</div></details>`;
   }
   function profileSalary(p){

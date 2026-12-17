@@ -154,3 +154,28 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .trace-prev{font-size:.86rem;margin-top:8px;color:var(--muted)}.trace-prev summary{color:var(--pine);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .money-table.trace td:last-child{width:23%}.money-table.trace thead th:nth-child(3){min-width:230px}.salary-case>div>section:last-child:nth-of-type(even){grid-column:auto}.salary-case section p{word-break:keep-all;overflow-wrap:anywhere}
 @media(min-width:960px){.money-table.trace td:has(.money-line){width:28%;min-width:240px}}@media(max-width:580px){.check-round{column-gap:14px;row-gap:3px}.check-round a{font-size:.8rem}.money-table.trace td:last-child{width:100%}}
+
+/* Footer and salary references */
+.foot-right .databrew-link{display:inline-flex;align-items:baseline;gap:.28em;white-space:nowrap;color:var(--paper);font-weight:700;letter-spacing:0}
+.databrew-link span{font-size:.9em}
+.foot-right .databrew-link:hover,.foot-right .databrew-link:focus-visible{text-decoration:underline}
+.pay-sources>summary{display:inline-flex;align-items:center;gap:.65em;min-height:32px;margin:0;padding:2px 3px;list-style:none;cursor:pointer;white-space:nowrap;color:var(--pine);font-size:.86rem;font-weight:700;line-height:1.4}
+.pay-sources>summary::-webkit-details-marker{display:none}
+.pay-sources>summary::after{content:"";display:inline-block;width:.45em;height:.45em;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-.12em) rotate(45deg)}
+.pay-sources[open]>summary::after{transform:translateY(.1em) rotate(225deg)}
+.pay-sources>summary:hover{text-decoration:underline;text-underline-offset:4px}
+.pay-sources>summary:focus-visible,.databrew-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.pay-sources>.evidence{margin-top:6px;padding:8px 0 4px;border-top:1px solid var(--line);line-height:1.6;overflow-wrap:anywhere}
+.salary-case .pay-sources{margin-top:4px}
+@media(min-width:971px){
+ .pay-area .money-table tbody td:last-child:has(.pay-sources){width:15%;min-width:126px}
+}
+@media(max-width:970px){
+ .pay-area .money-table td:has(.pay-sources)::before{display:none}
+ .pay-sources>summary{min-height:40px;padding-left:0}
+ .pay-sources>.evidence{gap:10px 18px}
+}
+@media(max-width:540px){
+ .foot-right{gap:8px 14px}
+ .foot-right>span{flex-basis:100%}
+}
