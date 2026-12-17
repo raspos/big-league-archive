@@ -134,3 +134,19 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
   .review-table .money-line span{font-size:.77rem}
 }
 @media(max-width:540px){.pay-nav.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.review-table td:nth-child(3){border-block:1px solid var(--line)}}
+
+.check-round{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 20px;border-bottom:1px solid var(--line);color:var(--pine)}
+.check-round a{padding:7px 0;text-decoration:none;border-bottom:3px solid transparent;font-weight:700;font-size:.95rem}
+.check-round a[aria-current]{border-color:var(--orange)}
+.check-round a:hover{text-decoration:underline;text-underline-offset:4px}
+.salary-case{margin:18px 0;background:#f1f0e4;border:1px solid var(--line);border-left:4px solid var(--pine);color:var(--pine);line-height:1.72}
+.salary-case summary{padding:15px 20px;font-weight:800;cursor:pointer;line-height:1.55;font-size:1.07rem;word-break:keep-all}
+.salary-case>div{padding:0 20px 18px;display:grid;gap:14px;grid-template-columns:1fr 1fr;font-size:.94rem}
+.salary-case>div>p,.salary-case section:first-of-type,.salary-case section:last-child{grid-column:1/-1}
+.salary-case section{border-top:1px solid var(--line);padding-top:12px;min-width:0}
+.salary-case p{margin:0;max-width:92ch;color:#324943;overflow-wrap:anywhere}
+.salary-case h4{margin:0 0 5px;font-size:1.02rem;color:var(--pine)}
+.salary-case .evidence{margin:7px 0 0;flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+.salary-case a{text-underline-offset:3px}
+@media(max-width:800px){.salary-case>div{grid-template-columns:1fr;padding:0 14px 16px}.salary-case summary{padding:13px 14px}.check-round a{font-size:.85rem}}
+
