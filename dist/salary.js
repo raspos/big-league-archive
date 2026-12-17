@@ -1,4 +1,4 @@
-// USD. before = v1, review = v2, followup = v2.1. Null is not zero.
+// USD. before = v1, review = v2, followup = v2.1, trace = source audit after v2.2. Null is not zero.
 window.SALARY_DATA = {
   "박찬호": {
     "annual": [
@@ -741,8 +741,20 @@ window.SALARY_DATA = {
         "ledger": 170000,
         "adjusted": null,
         "extra": [],
-        "note": "MLB 기록상 7월 4일 트렌턴에서 승격돼 24일 복귀했다. 개막일과 8월 31일에 모두 마이너 소속이면 당시 연봉 조사에서 빠질 수 있다. 17만 달러는 TBC의 리그 최저액과도 같아 개인 계약 조건을 확인할 수 없다. 입단 계약금 85만 달러에는 학교 기부금 10만 달러가 포함됐다.",
+        "note": "MLB 기록상 7월 4일 트렌턴에서 승격돼 24일 복귀했다. 개막일과 8월 31일에 모두 마이너 소속이면 당시 연봉 조사에서 빠질 수 있다. 17만 달러는 TBC의 리그 최저액과도 같아 개인 계약 조건을 확인할 수 없다. 입단 계약금 85만 달러에는 학교 기부금 10만 달러가 포함됐다. 연감 선수표와 보스턴 구단표에는 모두 17만 달러가 적혀 있다. SABR의 34명과 Lahman의 33명에는 조진호가 없다. 두 원장의 22만 달러 차이는 트롯 닉슨 17만 달러와 페드로 마르티네스의 기재액 차이 5만 달러로 설명된다.",
         "sources": [
+          {
+            "label": "연감 · BOS 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=BOS&y=1998"
+          },
+          {
+            "label": "Doug Pappas · SABR 1998년 원장",
+            "url": "https://roadsidephotos.sabr.org/baseball/1998.htm"
+          },
+          {
+            "label": "Lahman · 선수별 급여 원장",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
           {
             "label": "MLB · 1998년 승격·복귀",
             "url": "https://www.mlb.com/player/jin-ho-cho-135380"
@@ -782,6 +794,10 @@ window.SALARY_DATA = {
           "ledger": 170000,
           "extra": [],
           "oldNote": "입단 당시 보도에 나온 85만 달러는 학교 지원금 10만 달러를 포함한 마이너 계약금이다. 7월 승격 당시 보도에도 MLB 급여 조건은 없어 장부의 17만 달러를 기본급이나 등록 요율로 확정하지 않았다."
+        },
+        "trace": {
+          "note": "연감 선수표와 보스턴 구단표에는 모두 17만 달러가 적혀 있다. SABR의 34명과 Lahman의 33명에는 조진호가 없다. 두 원장의 22만 달러 차이는 트롯 닉슨 17만 달러와 페드로 마르티네스의 기재액 차이 5만 달러로 설명된다.",
+          "previousNote": "MLB 기록상 7월 4일 트렌턴에서 승격돼 24일 복귀했다. 개막일과 8월 31일에 모두 마이너 소속이면 당시 연봉 조사에서 빠질 수 있다. 17만 달러는 TBC의 리그 최저액과도 같아 개인 계약 조건을 확인할 수 없다. 입단 계약금 85만 달러에는 학교 기부금 10만 달러가 포함됐다."
         }
       },
       {
@@ -792,8 +808,20 @@ window.SALARY_DATA = {
         "ledger": 200000,
         "adjusted": null,
         "extra": [],
-        "note": "MLB에 따르면 트리플A에서 시즌을 시작해 6월 14일 보스턴으로 승격됐고 7월 포터킷으로 돌아갔다. 개막일과 8월 31일을 기준으로 작성한 연봉표에서 빠질 수 있는 경우다. TBC의 20만 달러는 그해 최저액과 같고 1년 계약 공시는 금액을 밝히지 않았다.",
+        "note": "MLB에 따르면 트리플A에서 시즌을 시작해 6월 14일 보스턴으로 승격됐고 7월 포터킷으로 돌아갔다. 개막일과 8월 31일을 기준으로 작성한 연봉표에서 빠질 수 있는 경우다. TBC의 20만 달러는 그해 최저액과 같고 1년 계약 공시는 금액을 밝히지 않았다. SABR의 보스턴 34명과 Lahman의 31명에 조진호는 없다. SABR에만 20만 달러로 오른 세 선수는 마이클 콜먼, 오카 도모카즈, 후안 페냐다. 연감의 20만 달러를 조진호의 요율로 확인해 줄 계약 자료는 찾지 못했다.",
         "sources": [
+          {
+            "label": "연감 · BOS 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=BOS&y=1999"
+          },
+          {
+            "label": "Doug Pappas · SABR 1999년 원장",
+            "url": "https://roadsidephotos.sabr.org/baseball/1999.htm"
+          },
+          {
+            "label": "Lahman · 선수별 급여 원장",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
           {
             "label": "MLB · 1999년 포터킷과 보스턴 이동",
             "url": "https://www.mlb.com/player/jin-ho-cho-135380"
@@ -829,6 +857,10 @@ window.SALARY_DATA = {
           "ledger": 200000,
           "extra": [],
           "oldNote": "3월 보스턴과 1년 계약을 맺었고 7월 포터킷으로 내려갔다. 계약 공시에는 금액이 없고 마이너 배정 기록만으로는 장부의 20만 달러에 어떤 조건이 붙었는지 알 수 없다."
+        },
+        "trace": {
+          "note": "SABR의 보스턴 34명과 Lahman의 31명에 조진호는 없다. SABR에만 20만 달러로 오른 세 선수는 마이클 콜먼, 오카 도모카즈, 후안 페냐다. 연감의 20만 달러를 조진호의 요율로 확인해 줄 계약 자료는 찾지 못했다.",
+          "previousNote": "MLB에 따르면 트리플A에서 시즌을 시작해 6월 14일 보스턴으로 승격됐고 7월 포터킷으로 돌아갔다. 개막일과 8월 31일을 기준으로 작성한 연봉표에서 빠질 수 있는 경우다. TBC의 20만 달러는 그해 최저액과 같고 1년 계약 공시는 금액을 밝히지 않았다."
         }
       },
       {
@@ -1409,8 +1441,20 @@ window.SALARY_DATA = {
         "ledger": 200000,
         "adjusted": null,
         "extra": [],
-        "note": "MLB의 네 차례 승격 기록을 대조했다. 첫 승격은 6월 14일이었고 8월 26일 포터킷 복귀 후 9월 4일 다시 올라왔다. 개막일과 8월 31일 모두 마이너 소속으로 당시 연봉 조사에서 빠질 수 있었다. 장부의 20만 달러는 리그 최저액과 같고 계약 공시에는 금액이 없다.",
+        "note": "MLB의 네 차례 승격 기록을 대조했다. 첫 승격은 6월 14일이었고 8월 26일 포터킷 복귀 후 9월 4일 다시 올라왔다. 개막일과 8월 31일 모두 마이너 소속으로 당시 연봉 조사에서 빠질 수 있었다. 장부의 20만 달러는 리그 최저액과 같고 계약 공시에는 금액이 없다. SABR과 Lahman에 보스턴 급여가 32명씩 실렸지만 두 표 모두 김선우의 개인 행이 없다. 연감의 선수표와 팀표는 같은 20만 달러를 보여 준다. 두 표를 별개 증거로 세지 않았다.",
         "sources": [
+          {
+            "label": "연감 · BOS 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=BOS&y=2001"
+          },
+          {
+            "label": "Doug Pappas · SABR 2001년 원장",
+            "url": "https://roadsidephotos.sabr.org/baseball/2001.htm"
+          },
+          {
+            "label": "Lahman · 선수별 급여 원장",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
           {
             "label": "MLB · 2001년 네 차례 승격",
             "url": "https://www.mlb.com/player/sun-woo-kim-279615"
@@ -1446,6 +1490,10 @@ window.SALARY_DATA = {
           "ledger": 200000,
           "extra": [],
           "oldNote": "보스턴이 3월 김선우와 1년 계약에 합의했고 7월에는 트리플A 포터킷으로 내려보냈다. 계약 공시에는 연봉이나 스플릿 조항이 없어 20만 달러는 장부에만 남겼다."
+        },
+        "trace": {
+          "note": "SABR과 Lahman에 보스턴 급여가 32명씩 실렸지만 두 표 모두 김선우의 개인 행이 없다. 연감의 선수표와 팀표는 같은 20만 달러를 보여 준다. 두 표를 별개 증거로 세지 않았다.",
+          "previousNote": "MLB의 네 차례 승격 기록을 대조했다. 첫 승격은 6월 14일이었고 8월 26일 포터킷 복귀 후 9월 4일 다시 올라왔다. 개막일과 8월 31일 모두 마이너 소속으로 당시 연봉 조사에서 빠질 수 있었다. 장부의 20만 달러는 리그 최저액과 같고 계약 공시에는 금액이 없다."
         }
       },
       {
@@ -1465,15 +1513,27 @@ window.SALARY_DATA = {
             "amount": 200000
           }
         ],
-        "note": "21만 1천 달러는 연감의 보스턴 급여표에만 실려 있다. 몬트리올 명단에 김선우는 있지만 별도 연봉은 없다. TBC의 20만 달러도 보스턴에 기재돼 두 팀이 나눠 낸 액수로 볼 수 없다. 7월 이적 뒤 오타와를 거쳐 9월 승격됐으며 1만 1천 달러 차이의 계약상 근거는 찾지 못했다.",
+        "note": "21만 1천 달러는 연감의 보스턴 급여표에만 실려 있다. 몬트리올 명단에 김선우는 있지만 별도 연봉은 없다. TBC의 20만 달러도 보스턴에 기재돼 두 팀이 나눠 낸 액수로 볼 수 없다. 7월 이적 뒤 오타와를 거쳐 9월 승격됐으며 1만 1천 달러 차이의 계약상 근거는 찾지 못했다. SABR과 Lahman에서 보스턴 30명, 몬트리올 28명의 합계는 각각 108,366,060달러와 38,670,500달러로 AP 개막 총액과 일치한다. 두 팀 모두 김선우의 개인 행은 없다. 연감에서 몬트리올의 선수 행은 앞선 보스턴 금액에 반복 부호만 표시한다. 21만 1천 달러와 20만 달러의 차이를 이적 전후 급여로 나눌 수 없다.",
         "sources": [
           {
-            "label": "Baseball Almanac · 보스턴 급여표",
+            "label": "AP·USA Today · 2002 개막 총액",
+            "url": "https://www.sportsbusinessjournal.com/Daily/Issues/2002/05/29/Ratings-and-Research/MLB-02-OPENING-DAY-PAYROLL/"
+          },
+          {
+            "label": "연감 · BOS 구단표",
             "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=BOS&y=2002"
           },
           {
-            "label": "Baseball Almanac · 몬트리올 명단과 급여표",
+            "label": "연감 · MON 구단표",
             "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=MON&y=2002"
+          },
+          {
+            "label": "Doug Pappas · SABR 2002년 원장",
+            "url": "https://roadsidephotos.sabr.org/baseball/2002.htm"
+          },
+          {
+            "label": "Lahman · 선수별 급여 원장",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
           },
           {
             "label": "B-Ref · 이적 선수 연간액 처리 · 검색 색인",
@@ -1524,6 +1584,10 @@ window.SALARY_DATA = {
             }
           ],
           "oldNote": "3월 보스턴과 1년 계약을 맺고 7월 30일 몬트리올로 이적했다. 계약 소식과 MLB 이적 기록 모두 금액을 밝히지 않아 두 장부 중 어느 쪽도 채택하거나 구단별로 합산하지 않았다."
+        },
+        "trace": {
+          "note": "SABR과 Lahman에서 보스턴 30명, 몬트리올 28명의 합계는 각각 108,366,060달러와 38,670,500달러로 AP 개막 총액과 일치한다. 두 팀 모두 김선우의 개인 행은 없다. 연감에서 몬트리올의 선수 행은 앞선 보스턴 금액에 반복 부호만 표시한다. 21만 1천 달러와 20만 달러의 차이를 이적 전후 급여로 나눌 수 없다.",
+          "previousNote": "21만 1천 달러는 연감의 보스턴 급여표에만 실려 있다. 몬트리올 명단에 김선우는 있지만 별도 연봉은 없다. TBC의 20만 달러도 보스턴에 기재돼 두 팀이 나눠 낸 액수로 볼 수 없다. 7월 이적 뒤 오타와를 거쳐 9월 승격됐으며 1만 1천 달러 차이의 계약상 근거는 찾지 못했다."
         }
       },
       {
@@ -1718,8 +1782,24 @@ window.SALARY_DATA = {
             "amount": 3300
           }
         ],
-        "note": "MLB는 4월 23일 한 차례 선발 등판을 기록했고 당시 구단 동정에는 9월 재승격도 나온다. 개막일과 8월 31일 모두 마이너 소속으로 당시 연봉 조사에서 빠질 수 있었다. 본인 진술의 MLB 3일치 3,300달러와 6개월 수령액 6만 달러로는 약정 연간액을 확정하지 못한다.",
+        "note": "MLB는 4월 23일 한 차례 선발 등판을 기록했고 당시 구단 동정에는 9월 재승격도 나온다. 개막일과 8월 31일 모두 마이너 소속으로 당시 연봉 조사에서 빠질 수 있었다. 본인 진술의 MLB 3일치 3,300달러와 6개월 수령액 6만 달러로는 약정 연간액을 확정하지 못한다. SABR의 애틀랜타 합계는 AP와 같은 93,470,367달러로 Lahman보다 60만 달러 많다. 차이는 닉 그린, 데릭 루이스, 오라시오 라미레스 각 20만 달러다. 양쪽 모두 봉중근의 행은 없으며 구단 합계로 그의 요율을 확인할 수 없다.",
         "sources": [
+          {
+            "label": "AP·USA Today · 2002 개막 총액",
+            "url": "https://www.sportsbusinessjournal.com/Daily/Issues/2002/05/29/Ratings-and-Research/MLB-02-OPENING-DAY-PAYROLL/"
+          },
+          {
+            "label": "연감 · ATL 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=ATL&y=2002"
+          },
+          {
+            "label": "Doug Pappas · SABR 2002년 원장",
+            "url": "https://roadsidephotos.sabr.org/baseball/2002.htm"
+          },
+          {
+            "label": "Lahman · 선수별 급여 원장",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
           {
             "label": "MLB · 4월 등판과 더블A 시즌",
             "url": "https://www.mlb.com/player/jung-keun-bong-407794"
@@ -1768,6 +1848,10 @@ window.SALARY_DATA = {
             }
           ],
           "oldNote": "봉중근은 인터뷰에서 6개월간 6만 달러, 4월 MLB 등판 당시 3일치 3,300달러를 받았다고 밝혔다. 9월 재승격 기록도 있어 이 금액을 합산하거나 MLB 연간 요율로 역산하지 않았다."
+        },
+        "trace": {
+          "note": "SABR의 애틀랜타 합계는 AP와 같은 93,470,367달러로 Lahman보다 60만 달러 많다. 차이는 닉 그린, 데릭 루이스, 오라시오 라미레스 각 20만 달러다. 양쪽 모두 봉중근의 행은 없으며 구단 합계로 그의 요율을 확인할 수 없다.",
+          "previousNote": "MLB는 4월 23일 한 차례 선발 등판을 기록했고 당시 구단 동정에는 9월 재승격도 나온다. 개막일과 8월 31일 모두 마이너 소속으로 당시 연봉 조사에서 빠질 수 있었다. 본인 진술의 MLB 3일치 3,300달러와 6개월 수령액 6만 달러로는 약정 연간액을 확정하지 못한다."
         }
       },
       {
@@ -1812,8 +1896,28 @@ window.SALARY_DATA = {
         "ledger": 300000,
         "adjusted": null,
         "extra": [],
-        "note": "MLB 기록상 6월 8일 승격 후 22일 트리플A로 복귀했다. 8월 5일∼9월 2일 부상자 명단도 루이빌 소속이었다. 당시 MLB 연봉 조사 기준일에 포함되지 않을 수 있다. 전년 스플릿 계약의 30만 달러가 이적한 해에도 유지됐다는 근거는 찾지 못했다.",
+        "note": "MLB 기록상 6월 8일 승격 후 22일 트리플A로 복귀했다. 8월 5일∼9월 2일 부상자 명단도 루이빌 소속이었다. 당시 MLB 연봉 조사 기준일에 포함되지 않을 수 있다. 전년 스플릿 계약의 30만 달러가 이적한 해에도 유지됐다는 근거는 찾지 못했다. SABR과 Lahman의 신시내티 28명에 봉중근은 없다. 연감은 팀표와 선수표에 30만 달러를 적었다. Lahman의 46,615,250달러는 구단 개막 총액과 일치하지만 6월 승격 때의 급여는 확인해 주지 않는다.",
         "sources": [
+          {
+            "label": "TBC · 2004 개막 총액",
+            "url": "https://www.thebaseballcube.com/content/payroll_year/2004/"
+          },
+          {
+            "label": "LA 타임스 · 구단별 급여",
+            "url": "https://www.latimes.com/archives/la-xpm-2005-apr-01-sp-havenots1-story.html"
+          },
+          {
+            "label": "연감 · CN5 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=CN5&y=2004"
+          },
+          {
+            "label": "Doug Pappas · SABR 2004년 원장",
+            "url": "https://roadsidephotos.sabr.org/baseball/2004.htm"
+          },
+          {
+            "label": "Lahman · 선수별 급여 원장",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
           {
             "label": "MLB · 6월 승격과 루이빌 부상자 명단",
             "url": "https://www.mlb.com/player/jung-keun-bong-407794"
@@ -1853,6 +1957,10 @@ window.SALARY_DATA = {
           "ledger": 300000,
           "extra": [],
           "oldNote": "3월 애틀랜타에서 신시내티로 이적한 뒤 6월 루이빌에서 승격됐다. MLB 30만 달러와 마이너 5만 달러의 스플릿 계약 보도는 2003년 계약이어서 2004년 장부의 30만 달러에 적용하지 않았다."
+        },
+        "trace": {
+          "note": "SABR과 Lahman의 신시내티 28명에 봉중근은 없다. 연감은 팀표와 선수표에 30만 달러를 적었다. Lahman의 46,615,250달러는 구단 개막 총액과 일치하지만 6월 승격 때의 급여는 확인해 주지 않는다.",
+          "previousNote": "MLB 기록상 6월 8일 승격 후 22일 트리플A로 복귀했다. 8월 5일∼9월 2일 부상자 명단도 루이빌 소속이었다. 당시 MLB 연봉 조사 기준일에 포함되지 않을 수 있다. 전년 스플릿 계약의 30만 달러가 이적한 해에도 유지됐다는 근거는 찾지 못했다."
         }
       },
       {
@@ -1917,12 +2025,44 @@ window.SALARY_DATA = {
         "year": 2002,
         "team": "NYM",
         "base": null,
-        "rate": null,
+        "rate": 200000,
         "ledger": 200000,
         "adjusted": null,
         "extra": [],
-        "note": "AP의 3월 노퍽 배정 기록과 MLB의 7월 21일 승격·이튿날 복귀 기록을 대조했다. B-R은 개막일과 8월 31일 모두 현역·부상자 명단에 없는 단기 승격 선수의 급여가 집계에서 빠질 수 있다고 설명한다. 두 원장의 20만 달러는 당시 최저액과 같으며 서재응의 별도 계약 요율은 확인되지 않았다.",
+        "note": "조이뉴스24는 서재응이 2003년 이전에 MLB 등록 일수에 따라 최저연봉을 받았다고 보도했다. 이 기간 MLB에 등록된 시즌은 2002년으로, 7월 21일 데뷔 후 이튿날 노퍽으로 돌아갔다. 당시 노사합의 자료의 MLB 연간 기준액은 20만 달러이고 TBC·연감의 선수별 금액과 일치한다. 이 해의 등록 요율로만 반영했다. 계약상 기본급과 실제 지급액은 미확인이다.",
         "sources": [
+          {
+            "label": "조이뉴스24 · 서재응의 등록일별 지급 기준",
+            "url": "https://www.joynews24.com/view/227850"
+          },
+          {
+            "label": "AP·ESPN · 2002년 MLB 요율",
+            "url": "https://assets.espn.go.com/mlb/news/2002/0830/1425253.html"
+          },
+          {
+            "label": "MLB · 데뷔와 이튿날 복귀",
+            "url": "https://www.mlb.com/player/jae-weong-seo-150242"
+          },
+          {
+            "label": "연감 · 선수별 급여",
+            "url": "https://www.baseball-almanac.com/players/player.php?p=seoja01"
+          },
+          {
+            "label": "The Baseball Cube · 선수별 급여",
+            "url": "https://thebaseballcube.com/content/player.asp?ID=6977&view=salaries"
+          },
+          {
+            "label": "연감 · NYN 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=NYN&y=2002"
+          },
+          {
+            "label": "Doug Pappas · SABR 2002년 원장",
+            "url": "https://roadsidephotos.sabr.org/baseball/2002.htm"
+          },
+          {
+            "label": "Lahman · 선수별 급여 원장",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
           {
             "label": "AP · 3월 13일 노퍽 배정",
             "url": "https://www.washingtonpost.com/archive/sports/2002/03/14/transactions/a8997dd0-8cd7-43b7-8179-ef1e71da43c2/"
@@ -1936,24 +2076,12 @@ window.SALARY_DATA = {
             "url": "https://www.baseball-reference.com/leagues/NL/2002-value-pitching.shtml"
           },
           {
-            "label": "MLB · 서재응 2002시즌 기록",
-            "url": "https://www.mlb.com/player/jae-weong-seo-150242"
-          },
-          {
             "label": "경향신문 · 2002년 첫 등판",
             "url": "https://www.khan.co.kr/article/200207221833161/amp"
           },
           {
-            "label": "조이뉴스24 · 초기 등록일 기준 급여",
-            "url": "https://www.joynews24.com/view/227850"
-          },
-          {
             "url": "https://www.thebaseballcube.com/content/player.asp?ID=6977&view=salaries",
             "label": "The Baseball Cube"
-          },
-          {
-            "label": "Baseball Almanac",
-            "url": "https://www.baseball-almanac.com/players/player.php?p=seoja01"
           }
         ],
         "before": 200000,
@@ -1966,7 +2094,14 @@ window.SALARY_DATA = {
           "ledger": 200000,
           "extra": [],
           "oldNote": "MLB 공식 기록상 7월 21일 승격해 한 경기 등판 후 이튿날 노퍽으로 복귀했다. 2003년 이전에는 등록일에 따라 급여를 받았다는 보도가 있으나 2002년 계약 요율은 명시되지 않았다. B-R 투수표의 연봉 칸도 비어 있어 20만 달러를 기본급이나 등록 요율로 채택하지 않았다."
-        }
+        },
+        "trace": {
+          "note": "조이뉴스24는 서재응이 2003년 이전에 MLB 등록 일수에 따라 최저연봉을 받았다고 보도했다. 이 기간 MLB에 등록된 시즌은 2002년으로, 7월 21일 데뷔 후 이튿날 노퍽으로 돌아갔다. 당시 노사합의 자료의 MLB 연간 기준액은 20만 달러이고 TBC·연감의 선수별 금액과 일치한다. 이 해의 등록 요율로만 반영했다. 계약상 기본급과 실제 지급액은 미확인이다.",
+          "previousNote": "AP의 3월 노퍽 배정 기록과 MLB의 7월 21일 승격·이튿날 복귀 기록을 대조했다. B-R은 개막일과 8월 31일 모두 현역·부상자 명단에 없는 단기 승격 선수의 급여가 집계에서 빠질 수 있다고 설명한다. 두 원장의 20만 달러는 당시 최저액과 같으며 서재응의 별도 계약 요율은 확인되지 않았다."
+        },
+        "rateLabel": "MLB 등록 시 풀시즌 환산액 · 개별 지급 기준 보도",
+        "verdict": "MLB 등록 요율 확인",
+        "ledgerLabel": "TBC·연감 기재액"
       },
       {
         "year": 2003,
@@ -2031,8 +2166,32 @@ window.SALARY_DATA = {
             "amount": 300000
           }
         ],
-        "note": "노퍽에서 시즌을 시작해 4월에 승격했고 7월 말 강등 뒤 8월 27일 다시 올라왔다. TBC는 개막 기준 기본급을 집계한다고 밝히지만 이 시즌 서재응의 연봉 순위는 비어 있고 30만 달러는 리그 최저액과 같다. 연감의 개인·팀 양쪽에 실린 31만 1,200달러와 TBC의 30만 달러를 각각 MLB·마이너 요율로 나눌 근거는 없다.",
+        "note": "노퍽에서 시즌을 시작해 4월에 승격했고 7월 말 강등 뒤 8월 27일 다시 올라왔다. TBC는 개막 기준 기본급을 집계한다고 밝히지만 이 시즌 서재응의 연봉 순위는 비어 있고 30만 달러는 리그 최저액과 같다. 연감의 개인·팀 양쪽에 실린 31만 1,200달러와 TBC의 30만 달러를 각각 MLB·마이너 요율로 나눌 근거는 없다. SABR의 메츠 26명과 Lahman의 28명에 서재응은 없다. Lahman의 합계 96,660,970달러는 TBC의 개막 총액과 일치한다. 당시 스플릿 계약 보도도 MLB와 마이너의 개별 요율은 밝히지 않아 31만 1,200달러와 30만 달러의 차이는 미확인이다.",
         "sources": [
+          {
+            "label": "TBC · 2004 개막 총액",
+            "url": "https://www.thebaseballcube.com/content/payroll_year/2004/"
+          },
+          {
+            "label": "LA 타임스 · 구단별 급여",
+            "url": "https://www.latimes.com/archives/la-xpm-2005-apr-01-sp-havenots1-story.html"
+          },
+          {
+            "label": "스포츠조선 · 2004년 스플릿 계약",
+            "url": "https://www.chosun.com/site/data/html_dir/2005/01/25/2005012570157.html"
+          },
+          {
+            "label": "연감 · NYN 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=NYN&y=2004"
+          },
+          {
+            "label": "Doug Pappas · SABR 2004년 원장",
+            "url": "https://roadsidephotos.sabr.org/baseball/2004.htm"
+          },
+          {
+            "label": "Lahman · 선수별 급여 원장",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
           {
             "label": "Mets by the Numbers · 4월 개막 명단과 승격",
             "url": "https://www.mbtn.net/player/hershiser-orel/?paged=99"
@@ -2050,16 +2209,8 @@ window.SALARY_DATA = {
             "url": "https://www.deepcountanalytics.com/player/jae-weong-seo-150242/"
           },
           {
-            "label": "Baseball Almanac · 메츠 2004 팀별 연봉표",
-            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=NYN&y=2004"
-          },
-          {
             "label": "B-R · 2004 NL 투수 기록",
             "url": "https://www.baseball-reference.com/leagues/NL/2004-value-pitching.shtml"
-          },
-          {
-            "label": "조선일보 · 전년 스플릿 계약 설명",
-            "url": "https://www.chosun.com/site/data/html_dir/2005/01/25/2005012570157.html"
           },
           {
             "label": "The Spokesman-Review · 7월 노퍽 이동",
@@ -2106,6 +2257,10 @@ window.SALARY_DATA = {
             }
           ],
           "oldNote": "당시 보도에서 2004년 스플릿 계약과 노퍽 이동은 확인된다. B-R 투수표의 연봉 칸은 비어 있고, 두 리그의 약정 요율을 명시한 근거가 없어 원장 간 31만 1,200달러와 30만 달러의 차이를 설명할 수 없다."
+        },
+        "trace": {
+          "note": "SABR의 메츠 26명과 Lahman의 28명에 서재응은 없다. Lahman의 합계 96,660,970달러는 TBC의 개막 총액과 일치한다. 당시 스플릿 계약 보도도 MLB와 마이너의 개별 요율은 밝히지 않아 31만 1,200달러와 30만 달러의 차이는 미확인이다.",
+          "previousNote": "노퍽에서 시즌을 시작해 4월에 승격했고 7월 말 강등 뒤 8월 27일 다시 올라왔다. TBC는 개막 기준 기본급을 집계한다고 밝히지만 이 시즌 서재응의 연봉 순위는 비어 있고 30만 달러는 리그 최저액과 같다. 연감의 개인·팀 양쪽에 실린 31만 1,200달러와 TBC의 30만 달러를 각각 MLB·마이너 요율로 나눌 근거는 없다."
         }
       },
       {
@@ -2247,8 +2402,32 @@ window.SALARY_DATA = {
         "ledger": 200000,
         "adjusted": null,
         "extra": [],
-        "note": "AP가 보도한 2001년 11월 컵스의 계약 인수와 2002년 9월 MLB 승격은 별개다. B-R은 9월 승격 선수가 연봉 집계에서 누락될 수 있다고 설명한다. TBC와 연감의 20만 달러는 당시 최저액과 같지만, 최희섭의 계약상 연간 요율이나 9월 지급액은 확인되지 않았다.",
+        "note": "AP가 보도한 2001년 11월 컵스의 계약 인수와 2002년 9월 MLB 승격은 별개다. B-R은 9월 승격 선수가 연봉 집계에서 누락될 수 있다고 설명한다. TBC와 연감의 20만 달러는 당시 최저액과 같지만, 최희섭의 계약상 연간 요율이나 9월 지급액은 확인되지 않았다. SABR과 Lahman의 컵스 28명에는 9월에 데뷔한 최희섭이 없다. 연감은 최희섭과 같은 팀의 마크 프라이어도 20만 달러로 적었지만, 프라이어의 계약 내역에는 25만 달러로 나온다. 최희섭의 연감 기재액도 별도 계약 근거가 필요하다.",
         "sources": [
+          {
+            "label": "AP·USA Today · 2002 개막 총액",
+            "url": "https://www.sportsbusinessjournal.com/Daily/Issues/2002/05/29/Ratings-and-Research/MLB-02-OPENING-DAY-PAYROLL/"
+          },
+          {
+            "label": "Baseball Analysts · 프라이어의 연도별 계약",
+            "url": "https://baseballanalysts.com/archives/2005/02/"
+          },
+          {
+            "label": "TBC · 프라이어 급여와 계약",
+            "url": "https://www.thebaseballcube.com/content/player.asp?ID=20149&view=salaries"
+          },
+          {
+            "label": "연감 · CHN 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=CHN&y=2002"
+          },
+          {
+            "label": "Doug Pappas · SABR 2002년 원장",
+            "url": "https://roadsidephotos.sabr.org/baseball/2002.htm"
+          },
+          {
+            "label": "Lahman · 선수별 급여 원장",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
           {
             "label": "AP · 2001년 11월 아이오와에서 계약 인수",
             "url": "https://www.washingtonpost.com/archive/sports/2001/11/16/transactions/49840e63-c0c9-4db8-8fda-93c362fc28ca/"
@@ -2296,6 +2475,10 @@ window.SALARY_DATA = {
           "ledger": 200000,
           "extra": [],
           "oldNote": "9월에 아이오와에서 컵스로 승격해 MLB 24경기에 출전했다. 보도에 나온 120만 달러는 1999년 입단 계약금이다. B-R 타자표의 연봉 칸은 비어 있고 2002년 20만 달러의 계약 조건을 확인할 수 없어 기본급과 등록 요율을 모두 보류했다."
+        },
+        "trace": {
+          "note": "SABR과 Lahman의 컵스 28명에는 9월에 데뷔한 최희섭이 없다. 연감은 최희섭과 같은 팀의 마크 프라이어도 20만 달러로 적었지만, 프라이어의 계약 내역에는 25만 달러로 나온다. 최희섭의 연감 기재액도 별도 계약 근거가 필요하다.",
+          "previousNote": "AP가 보도한 2001년 11월 컵스의 계약 인수와 2002년 9월 MLB 승격은 별개다. B-R은 9월 승격 선수가 연봉 집계에서 누락될 수 있다고 설명한다. TBC와 연감의 20만 달러는 당시 최저액과 같지만, 최희섭의 계약상 연간 요율이나 9월 지급액은 확인되지 않았다."
         }
       },
       {
@@ -2472,8 +2655,24 @@ window.SALARY_DATA = {
         "ledger": 300000,
         "adjusted": null,
         "extra": [],
-        "note": "시애틀은 2003년 11월 더블A 샌안토니오에서 백차승의 계약을 인수했다. 이듬해 첫 MLB 승격은 8월이다. 노사협약상의 30만 달러는 MLB 근무일에 적용하는 연간 최저 기준이다. 계약 인수 보도에는 개인 요율이 없다.",
+        "note": "시애틀은 2003년 11월 더블A 샌안토니오에서 백차승의 계약을 인수했다. 이듬해 첫 MLB 승격은 8월이다. 노사협약상의 30만 달러는 MLB 근무일에 적용하는 연간 최저 기준이다. 계약 인수 보도에는 개인 요율이 없다. 이 해 백차승은 SABR과 Lahman의 시애틀 28명에 모두 없다. 두 표의 합계 차이 2만 8천 달러는 이치로의 기재액 차이와 같다. 백차승의 8월 승격 시 요율은 연감의 30만 달러로 확정할 수 없다.",
         "sources": [
+          {
+            "label": "Lahman · 선수별 급여 CSV",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
+          {
+            "label": "연감 · SEA 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=SEA&y=2004"
+          },
+          {
+            "label": "Doug Pappas · SABR 2004년 원장",
+            "url": "https://roadsidephotos.sabr.org/baseball/2004.htm"
+          },
+          {
+            "label": "TBC · 2004 개막 총액",
+            "url": "https://www.thebaseballcube.com/content/payroll_year/2004/"
+          },
           {
             "label": "빈디케이터 · 2003년 11월 계약 인수",
             "url": "https://vindyarchives.com/news/2003/nov/24/baseball/"
@@ -2509,6 +2708,10 @@ window.SALARY_DATA = {
           "ledger": 300000,
           "extra": [],
           "oldNote": "구단 가이드는 2004년까지 계약했다고만 밝혔다. 8월 6일 승격, 10일 강등, 28일 재승격 기록은 있지만 30만 달러가 실제 계약 요율인지는 미확인이다."
+        },
+        "trace": {
+          "note": "이 해 백차승은 SABR과 Lahman의 시애틀 28명에 모두 없다. 두 표의 합계 차이 2만 8천 달러는 이치로의 기재액 차이와 같다. 백차승의 8월 승격 시 요율은 연감의 30만 달러로 확정할 수 없다.",
+          "previousNote": "시애틀은 2003년 11월 더블A 샌안토니오에서 백차승의 계약을 인수했다. 이듬해 첫 MLB 승격은 8월이다. 노사협약상의 30만 달러는 MLB 근무일에 적용하는 연간 최저 기준이다. 계약 인수 보도에는 개인 요율이 없다."
         }
       },
       {
@@ -2519,8 +2722,20 @@ window.SALARY_DATA = {
         "ledger": 327000,
         "adjusted": null,
         "extra": [],
-        "note": "시애틀은 2005년 12월 다음 시즌 계약을 제시하지 않았다. 2006년 2월 마이너 계약을 새로 맺고 8월 22일 MLB 계약으로 전환했다. 시즌 초 급여를 담은 장부만으로 전환 때의 요율을 확정할 수 없다.",
+        "note": "시애틀은 2005년 12월 다음 시즌 계약을 제시하지 않았다. 2006년 2월 마이너 계약을 새로 맺고 8월 22일 MLB 계약으로 전환했다. 시즌 초 급여를 담은 장부만으로 전환 때의 요율을 확정할 수 없다. Lahman의 시애틀 27명 합계 87,959,833달러는 USA Today 개막 총액과 일치한다. 8월 계약을 전환한 백차승의 개인 행은 없어 32만 7천 달러를 검증할 수 없다.",
         "sources": [
+          {
+            "label": "Lahman · 선수별 급여 CSV",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
+          {
+            "label": "The Hardball Times · USA Today 2005~06 개막 총액",
+            "url": "https://tht.fangraphs.com/a-look-inside-the-2006-open-day-payrolls/"
+          },
+          {
+            "label": "연감 · SEA 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=SEA&y=2006"
+          },
           {
             "label": "빈디케이터 · 2006년 계약 미제시",
             "url": "https://vindyarchives.com/news/2005/dec/22/baseball/"
@@ -2564,6 +2779,10 @@ window.SALARY_DATA = {
           "ledger": 327000,
           "extra": [],
           "oldNote": "2월 마이너 계약 후 8월 22일 MLB 계약으로 전환됐다. 전환 보도에 금액이 없어 리그 최저액과 같은 32만 7천 달러를 요율로 확정하지 않았다."
+        },
+        "trace": {
+          "note": "Lahman의 시애틀 27명 합계 87,959,833달러는 USA Today 개막 총액과 일치한다. 8월 계약을 전환한 백차승의 개인 행은 없어 32만 7천 달러를 검증할 수 없다.",
+          "previousNote": "시애틀은 2005년 12월 다음 시즌 계약을 제시하지 않았다. 2006년 2월 마이너 계약을 새로 맺고 8월 22일 MLB 계약으로 전환했다. 시즌 초 급여를 담은 장부만으로 전환 때의 요율을 확정할 수 없다."
         }
       },
       {
@@ -2579,8 +2798,20 @@ window.SALARY_DATA = {
             "amount": 380000
           }
         ],
-        "note": "2월 21일 시애틀이 백차승 등 10명과 1년 계약을 맺었다. 계약 소식에는 액수가 없고 Baseball Almanac도 미상으로 표기한다. TBC의 38만 달러는 리그 최저액과 같고 첫 MLB 개막 명단 등록은 이듬해였다.",
+        "note": "2월 21일 시애틀이 백차승 등 10명과 1년 계약을 맺었다. 계약 소식에는 액수가 없고 Baseball Almanac도 미상으로 표기한다. TBC의 38만 달러는 리그 최저액과 같고 첫 MLB 개막 명단 등록은 이듬해였다. 백차승이 빠진 Lahman의 시애틀 27명 합계는 USA Today 개막 총액과 일치한다. AP 총액은 이보다 5만 6천 달러 많지만 그 차액을 백차승에게 귀속할 근거는 없다.",
         "sources": [
+          {
+            "label": "Lahman · 선수별 급여 CSV",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
+          {
+            "label": "Sports Business Journal · AP와 USA Today 개막 급여 비교",
+            "url": "https://www.sportsbusinessjournal.com/Daily/Issues/2007/04/04/The-Back-Of-The-Book/MLB-Opening-Day-Payrolls-According-To-USA-Today-AP/"
+          },
+          {
+            "label": "연감 · SEA 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=SEA&y=2007"
+          },
           {
             "label": "Baseball Evolution · 2월 21일 1년 계약",
             "url": "https://www.baseballevolution.com/transactions.html"
@@ -2630,6 +2861,10 @@ window.SALARY_DATA = {
             }
           ],
           "oldNote": "시애틀 구단 가이드에서 계약 기간만 확인했다. The Baseball Cube가 적은 38만 달러는 그해 리그 최저액과 같아 선수별 계약 요율로는 보류했다."
+        },
+        "trace": {
+          "note": "백차승이 빠진 Lahman의 시애틀 27명 합계는 USA Today 개막 총액과 일치한다. AP 총액은 이보다 5만 6천 달러 많지만 그 차액을 백차승에게 귀속할 근거는 없다.",
+          "previousNote": "2월 21일 시애틀이 백차승 등 10명과 1년 계약을 맺었다. 계약 소식에는 액수가 없고 Baseball Almanac도 미상으로 표기한다. TBC의 38만 달러는 리그 최저액과 같고 첫 MLB 개막 명단 등록은 이듬해였다."
         }
       },
       {
@@ -2710,8 +2945,36 @@ window.SALARY_DATA = {
             "amount": 400000
           }
         ],
-        "note": "백차승은 7월 재활 중 인터뷰에서 자신의 연봉을 40만 달러라고 말했다. 42만 9,900달러와 42만 9,400달러를 적은 두 개막 장부와 차이가 있다. 본인이 반올림한 표현인지, 두 장부의 500달러 차이가 왜 생겼는지 확인되지 않았다.",
+        "note": "백차승은 7월 재활 중 인터뷰에서 자신의 연봉을 40만 달러라고 말했다. 42만 9,900달러와 42만 9,400달러를 적은 두 개막 장부와 차이가 있다. 본인이 반올림한 표현인지, 두 장부의 500달러 차이가 왜 생겼는지 확인되지 않았다. TGN도 이 시기에는 Lahman을 사용하므로 42만 9,900달러의 독립 근거로 세지 않았다. Lahman의 27명 합계 43,333,700달러에 이 명단에 없는 마크 워렐의 개막 장부액 400,500달러를 더하면 USA Today 개막 총액 43,734,200달러와 같다. 다만 두 장부는 쿠즈마노프와 산체스의 금액도 달라 이 검산만으로 백차승의 500달러 차이를 판정할 수 없다.",
         "sources": [
+          {
+            "label": "TGN · 1985~2016년 원자료는 Lahman(검색 색인)",
+            "url": "https://thegamenetwork.media/baseball/en/team/sd/"
+          },
+          {
+            "label": "Purple Row · USA Today 샌디에이고 개막 총액",
+            "url": "https://www.purplerow.com/2009/4/16/839659/dollars-and-sense-mlb-opening-day"
+          },
+          {
+            "label": "Deep Count · 마크 워렐(검색 색인)",
+            "url": "https://www.deepcountanalytics.com/player/mark-worrell-450312/"
+          },
+          {
+            "label": "Deep Count · 케빈 쿠즈마노프(검색 색인)",
+            "url": "https://www.deepcountanalytics.com/player/kevin-kouzmanoff-450260/"
+          },
+          {
+            "label": "Deep Count · 두아너 산체스(검색 색인)",
+            "url": "https://www.deepcountanalytics.com/player/duaner-sanchez-400093/"
+          },
+          {
+            "label": "Lahman · 선수별 급여 CSV",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
+          {
+            "label": "연감 · SDN 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=SDN&y=2009"
+          },
           {
             "label": "이영미 · 백차승 인터뷰 2009년 7월",
             "url": "https://sports.news.nate.com/view/20090727n07960"
@@ -2735,10 +2998,6 @@ window.SALARY_DATA = {
           {
             "url": "https://www.mlb.com/player/cha-seung-baek-430657",
             "label": "MLB · 부상자 명단"
-          },
-          {
-            "label": "Lahman · CSV",
-            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
           }
         ],
         "before": 429900,
@@ -2758,6 +3017,10 @@ window.SALARY_DATA = {
             }
           ],
           "oldNote": "2월 27일 1년 재계약은 확인됐다. Cot’s를 인용한 Deep Count는 개막 장부에 42만 9,400달러를 적었다. Lahman보다 500달러 적은 이유와 계약상 기본급은 미확인이다."
+        },
+        "trace": {
+          "note": "TGN도 이 시기에는 Lahman을 사용하므로 42만 9,900달러의 독립 근거로 세지 않았다. Lahman의 27명 합계 43,333,700달러에 이 명단에 없는 마크 워렐의 개막 장부액 400,500달러를 더하면 USA Today 개막 총액 43,734,200달러와 같다. 다만 두 장부는 쿠즈마노프와 산체스의 금액도 달라 이 검산만으로 백차승의 500달러 차이를 판정할 수 없다.",
+          "previousNote": "백차승은 7월 재활 중 인터뷰에서 자신의 연봉을 40만 달러라고 말했다. 42만 9,900달러와 42만 9,400달러를 적은 두 개막 장부와 차이가 있다. 본인이 반올림한 표현인지, 두 장부의 500달러 차이가 왜 생겼는지 확인되지 않았다."
         }
       }
     ],
@@ -2834,8 +3097,24 @@ window.SALARY_DATA = {
             "amount": 300000
           }
         ],
-        "note": "시애틀은 2004년 11월 추신수의 계약을 인수했다. 2005년 MLB 근무일에 적용되는 최저액은 생활비 조정으로 31만 6천 달러였다. TBC의 30만 달러는 조정 전 기준과 같아 이 시즌 MLB 연간 요율에서 제외했다. 연감의 31만 6천 달러도 개인 계약서로 확인되지는 않았다.",
+        "note": "시애틀은 2004년 11월 추신수의 계약을 인수했다. 2005년 MLB 근무일에 적용되는 최저액은 생활비 조정으로 31만 6천 달러였다. TBC의 30만 달러는 조정 전 기준과 같아 이 시즌 MLB 연간 요율에서 제외했다. 연감의 31만 6천 달러도 개인 계약서로 확인되지는 않았다. TBC는 추신수의 30만 달러를 팀 26위로 적었지만, 추신수가 빠진 Lahman의 시애틀 32명 합계만으로도 TBC와 USA Today 개막 총액 87,754,334달러에 이른다. 팀 내 순위만으로 개인 계약액을 확인할 수 없다.",
         "sources": [
+          {
+            "label": "Lahman · 선수별 급여 CSV",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
+          {
+            "label": "The Hardball Times · USA Today 2005~06 개막 총액",
+            "url": "https://tht.fangraphs.com/a-look-inside-the-2006-open-day-payrolls/"
+          },
+          {
+            "label": "TBC · 시애틀 2005년 합계(검색 색인)",
+            "url": "https://www.thebaseballcube.com//content/payroll_year/2005/"
+          },
+          {
+            "label": "연감 · SEA 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=SEA&y=2005"
+          },
           {
             "label": "라스베이거스 선 · 2004년 11월 계약 인수",
             "url": "https://lasvegassun.com/news/2004/nov/20/fridays-sports-transactions/"
@@ -2901,6 +3180,10 @@ window.SALARY_DATA = {
             }
           ],
           "oldNote": "4월과 9월에 두 번 승격됐다. The Baseball Cube의 30만 달러는 그해 최저액보다 낮아 MLB 풀시즌 요율로 쓰기 어렵다. 연감의 31만 6천 달러도 리그 최저액과 같을 뿐 계약 요율을 입증하지 못한다."
+        },
+        "trace": {
+          "note": "TBC는 추신수의 30만 달러를 팀 26위로 적었지만, 추신수가 빠진 Lahman의 시애틀 32명 합계만으로도 TBC와 USA Today 개막 총액 87,754,334달러에 이른다. 팀 내 순위만으로 개인 계약액을 확인할 수 없다.",
+          "previousNote": "시애틀은 2004년 11월 추신수의 계약을 인수했다. 2005년 MLB 근무일에 적용되는 최저액은 생활비 조정으로 31만 6천 달러였다. TBC의 30만 달러는 조정 전 기준과 같아 이 시즌 MLB 연간 요율에서 제외했다. 연감의 31만 6천 달러도 개인 계약서로 확인되지는 않았다."
         }
       },
       {
@@ -2916,8 +3199,24 @@ window.SALARY_DATA = {
             "amount": 20000
           }
         ],
-        "note": "3월 시애틀과의 계약 합의 보도에는 금액이 없다. 7월 시애틀 승격과 클리블랜드 이적 후 MLB 등록 이력, 당시 일급 규정을 대조하면 회고 기사의 약 2만 달러를 시즌 전체 MLB 급여로 보기 어렵다. 장부의 32만 7천 달러가 계약 요율인지도 미확인이다.",
+        "note": "3월 시애틀과의 계약 합의 보도에는 금액이 없다. 7월 시애틀 승격과 클리블랜드 이적 후 MLB 등록 이력, 당시 일급 규정을 대조하면 회고 기사의 약 2만 달러를 시즌 전체 MLB 급여로 보기 어렵다. 장부의 32만 7천 달러가 계약 요율인지도 미확인이다. 추신수의 개인 행은 두 팀의 Lahman 연봉표에 없다. 시애틀 27명과 클리블랜드 25명의 합계는 각 구단의 USA Today 개막 총액과 같다. 양쪽 모두 7월 이적 후의 급여를 알려 주지 않는다. 연감은 시애틀에서만 금액을 제시하고 클리블랜드 행에 반복 부호를 썼다.",
         "sources": [
+          {
+            "label": "Lahman · 선수별 급여 CSV",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
+          {
+            "label": "The Hardball Times · USA Today 2005~06 개막 총액",
+            "url": "https://tht.fangraphs.com/a-look-inside-the-2006-open-day-payrolls/"
+          },
+          {
+            "label": "연감 · SEA 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=SEA&y=2006"
+          },
+          {
+            "label": "연감 · CLE 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=CLE&y=2006"
+          },
           {
             "label": "스포크스맨리뷰 · 3월 계약 합의",
             "url": "https://www.spokesman.com/stories/2006/mar/03/no-headline/"
@@ -2970,6 +3269,10 @@ window.SALARY_DATA = {
             }
           ],
           "oldNote": "타코마에서 94경기를 뛰고 7월 말 이적한 뒤 클리블랜드에서 두 달을 보냈다. SBS의 회고 기사에는 약 2만 달러라고 나오지만 적용 기간과 지급 기준이 없어 MLB 요율로 쓰지 않았다."
+        },
+        "trace": {
+          "note": "추신수의 개인 행은 두 팀의 Lahman 연봉표에 없다. 시애틀 27명과 클리블랜드 25명의 합계는 각 구단의 USA Today 개막 총액과 같다. 양쪽 모두 7월 이적 후의 급여를 알려 주지 않는다. 연감은 시애틀에서만 금액을 제시하고 클리블랜드 행에 반복 부호를 썼다.",
+          "previousNote": "3월 시애틀과의 계약 합의 보도에는 금액이 없다. 7월 시애틀 승격과 클리블랜드 이적 후 MLB 등록 이력, 당시 일급 규정을 대조하면 회고 기사의 약 2만 달러를 시즌 전체 MLB 급여로 보기 어렵다. 장부의 32만 7천 달러가 계약 요율인지도 미확인이다."
         }
       },
       {
@@ -3511,8 +3814,20 @@ window.SALARY_DATA = {
             "amount": 330000
           }
         ],
-        "note": "컵스 연감에는 2006년까지 계약했다는 기록만 있다. 아이오와에서 개막했고 8월 23일 승격 후 나흘 만에 복귀해 9월에 다시 올라왔다. B-R이 설명하는 두 급여 집계 기준일 모두 MLB 현역 명단 밖이었다. 스플릿 계약이라는 당시 보도는 있으나 장부 32만 7천 달러와 보도 33만 달러의 차이가 반올림 때문인지는 확인되지 않았다.",
+        "note": "컵스 연감에는 2006년까지 계약했다는 기록만 있다. 아이오와에서 개막했고 8월 23일 승격 후 나흘 만에 복귀해 9월에 다시 올라왔다. B-R이 설명하는 두 급여 집계 기준일 모두 MLB 현역 명단 밖이었다. 스플릿 계약이라는 당시 보도는 있으나 장부 32만 7천 달러와 보도 33만 달러의 차이가 반올림 때문인지는 확인되지 않았다. 류제국이 빠진 Lahman의 컵스 28명 합계 94,424,499달러는 USA Today 개막 총액과 일치한다. 개막 급여표만으로는 승격 뒤의 32만 7천 달러와 33만 달러 중 어느 쪽이 약정액인지 확인할 수 없다.",
         "sources": [
+          {
+            "label": "Lahman · 선수별 급여 CSV",
+            "url": "https://vincentarelbundock.github.io/Rdatasets/csv/Lahman/Salaries.csv"
+          },
+          {
+            "label": "The Hardball Times · USA Today 2005~06 개막 총액",
+            "url": "https://tht.fangraphs.com/a-look-inside-the-2006-open-day-payrolls/"
+          },
+          {
+            "label": "연감 · CHN 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=CHN&y=2006"
+          },
           {
             "label": "컵스 · 2006 미디어 가이드 151쪽",
             "url": "https://library.sfo2.cdn.digitaloceanspaces.com/publications/baseball/yearbooks/BCHICMG-2006-chicago-cubs-media-guide.pdf#page=151"
@@ -3557,6 +3872,10 @@ window.SALARY_DATA = {
             }
           ],
           "oldNote": "당시 일간스포츠가 33만 달러의 스플릿 계약이라고 보도했다. 구단 기록상 네 차례 MLB에 등록됐다. 장부의 32만 7천 달러와 보도액의 차이가 반올림 때문인지는 미확인이다."
+        },
+        "trace": {
+          "note": "류제국이 빠진 Lahman의 컵스 28명 합계 94,424,499달러는 USA Today 개막 총액과 일치한다. 개막 급여표만으로는 승격 뒤의 32만 7천 달러와 33만 달러 중 어느 쪽이 약정액인지 확인할 수 없다.",
+          "previousNote": "컵스 연감에는 2006년까지 계약했다는 기록만 있다. 아이오와에서 개막했고 8월 23일 승격 후 나흘 만에 복귀해 9월에 다시 올라왔다. B-R이 설명하는 두 급여 집계 기준일 모두 MLB 현역 명단 밖이었다. 스플릿 계약이라는 당시 보도는 있으나 장부 32만 7천 달러와 보도 33만 달러의 차이가 반올림 때문인지는 확인되지 않았다."
         }
       },
       {
@@ -5313,7 +5632,7 @@ window.SALARY_DATA = {
             "amount": 780000
           },
           {
-            "label": "Baseball Almanac · 연간액",
+            "label": "Baseball Almanac · 급여 기재액(원출처 미확인)",
             "amount": 900000
           },
           {
@@ -5325,7 +5644,7 @@ window.SALARY_DATA = {
             "amount": 47059
           }
         ],
-        "note": "두 장부가 연봉을 78만 달러로 적었지만 Salary Sport는 현역, Legends Deck은 마이너 항목에 넣었고 조정액도 서로 다르다. 밀워키는 8월 9일 계약을 등록하고 15일 지명할당했다. 연감의 90만 달러도 연간액이다. 12만 달러 차이를 설명할 계약 조항이나 정정 공지는 확인되지 않았다.",
+        "note": "Baseball Almanac의 개인·구단 표는 서로 연결된 같은 연감의 기록이다. 두 곳에 실린 90만 달러에는 출처나 산식이 없고, 범례와 다른 사례도 있다. 78만 달러와의 차이가 계약 조건 때문인지 입력 오류인지는 미확인이다. 조정액은 별도로 표시했다.",
         "sources": [
           {
             "label": "밀워키 · 8월 공시",
@@ -5378,6 +5697,50 @@ window.SALARY_DATA = {
           {
             "label": "MLB · 단체협약",
             "url": "https://www.mlb.com/amp/news/mlb-mlbpa-agree-to-cba.html"
+          },
+          {
+            "label": "연감 · 선수표의 Salary 정의",
+            "url": "https://www.baseball-almanac.com/teamstats/glossary.shtml"
+          },
+          {
+            "label": "연감 · 자료 수집 사례 8항",
+            "url": "https://www.baseball-almanac.com/support.shtml"
+          },
+          {
+            "label": "연감 · 4월 9일 구단표 보관본",
+            "url": "https://web.archive.org/web/20260409210318/https://www.baseball-almanac.com/teamstats/roster.php?y=2026&t=ML4"
+          },
+          {
+            "label": "AP · 2026 개막 연봉 조사",
+            "url": "https://www.thescore.com/mlb/news/3518598/2026-major-league-baseball-salaries"
+          },
+          {
+            "label": "연감 · 잭슨 추리오",
+            "url": "https://www.baseball-almanac.com/players/player.php?p=chourja01"
+          },
+          {
+            "label": "AP · 추리오의 계약 조건",
+            "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2023/12/09/brewers-of-jackson-chourio-could-earn-145-million-over-10-years-if-he-wins-three-mvp-awards"
+          },
+          {
+            "label": "연감 · 애런 애슈비",
+            "url": "https://www.baseball-almanac.com/players/player.php?p=ashbyaa01"
+          },
+          {
+            "label": "AP · 애슈비의 계약 조건",
+            "url": "https://www.winnipegfreepress.com/sports/baseball/2022/07/24/ashby-deal-could-be-worst-at-least-41-5m-for-7-seasons"
+          },
+          {
+            "label": "FanGraphs · 밀워키 계약표",
+            "url": "https://www.fangraphs.com/roster-resource/payroll/brewers?season=2026"
+          },
+          {
+            "label": "연감 · 2025년 밀워키 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=ML4&y=2025"
+          },
+          {
+            "label": "연감 · 2026년 메츠 구단표",
+            "url": "https://www.baseball-almanac.com/teamstats/roster.php?t=NYN&y=2026"
           }
         ],
         "before": null,
@@ -5414,57 +5777,95 @@ window.SALARY_DATA = {
           "oldNote": "밀워키는 8월 9일 계약을 등록하고 15일 지명할당한 뒤 19일 내슈빌로 이관했다. Salary Sport의 기본급 78만 달러는 Spotrac을 인용한 CapLine과 같다. 연감의 선수별·구단별 표는 모두 90만 달러다. 이 두 연간액의 차이는 일할 계산으로 설명되지 않는다. 구단은 액수를 밝히지 않아 어느 쪽이 계약 요율인지는 미확인이다. Salary Sport의 조정 장부액도 실제 지급액으로 보지 않았다."
         },
         "breakdown": {
-          "title": "배지환 2026년 연봉, 왜 자료마다 다를까?",
-          "intro": "두 가지 차이가 있습니다. 연봉을 얼마로 기록했는지, 그 가운데 얼마를 밀워키의 급여 장부에 반영했는지 나눠 봤습니다.",
+          "title": "배지환의 90만 달러는 어디서 왔을까?",
+          "intro": "공개 자료로 추적한 마지막 지점은 Baseball Almanac의 2026년 밀워키 급여표와 배지환의 선수표입니다. 연감이 참고한 계약서나 보도, 입력 근거는 확인되지 않았습니다. 78만 달러와 90만 달러 모두 계약액으로 확정하지 않았습니다.",
           "sections": [
             [
-              "연봉은 78만 달러와 90만 달러로 갈립니다",
-              "Salary Sport의 기본급, Legends Deck의 연봉과 Spotrac을 인용한 CapLine의 연봉은 모두 78만 달러입니다. 단체협약상 2026년 MLB 최저액과 같습니다. Salary Sport의 개인 급여 이력은 2023년에서 멈춰 있어 2026년 팀 장부를 재확인할 수 없습니다. Baseball Almanac의 선수표와 구단표는 같은 연감에 실린 90만 달러입니다. 두 표를 독립된 근거로 세지 않았습니다.",
+              "90만 달러를 적은 표는 두 개, 출처는 한 곳",
+              "선수표의 구단명은 밀워키 명단으로, 구단표의 선수명은 배지환 약력으로 연결됩니다. 두 표의 금액 칸에는 인용이나 각주가 없습니다. 선수 페이지 하단의 최종 수정 표시는 2026년 8월 15일입니다. 이 날짜로 금액을 처음 입력한 날을 알 수는 없습니다. 연감은 독자에게서 급여 정보가 담긴 기사를 받아 활용한 사례를 소개하지만, 배지환 행의 자료 제공자는 밝히지 않았습니다.",
+              [
+                3,
+                4,
+                14
+              ]
+            ],
+            [
+              "4월 보관본에는 배지환이 없습니다",
+              "4월 9일자 밀워키 연봉표 보관본에 있던 30명의 금액은 현재 표와 모두 같습니다. 이후 배지환을 포함해 15명이 더 실렸습니다. 메츠 구단표에도 배지환의 금액은 없습니다. 배지환은 8월 9일 밀워키와 계약했습니다. AP가 개막 명단과 부상자 명단 942명을 조사한 자료에서는 이 계약을 확인할 수 없습니다. The Baseball Cube의 8월 9일 계약란에도 금액은 없습니다.",
+              [
+                15,
+                4,
+                16,
+                0,
+                11,
+                23
+              ]
+            ],
+            [
+              "연감의 급여 정의와 같은 팀 계약을 대조했습니다",
+              "선수표 범례는 보너스를 제외한 시즌 지급액이라고 설명합니다. 하지만 잭슨 추리오의 725만 달러는 AP가 보도한 기본급 700만 달러에 계약금 200만 달러의 8분의 1을 더한 값입니다. 애런 애슈비의 570만 달러도 기본급 550만 달러에 계약금 100만 달러의 5분의 1을 더한 값과 같습니다. 이런 일치만으로 연감의 계산법을 특정하거나 배지환의 차액 12만 달러를 보너스로 볼 수는 없습니다.",
+              [
+                13,
+                17,
+                18,
+                19,
+                20
+              ]
+            ],
+            [
+              "다른 장부와 얼마나 일치할까?",
+              "2026년 밀워키 표의 급여 45개는 모두 2,500달러 단위입니다. 지난해에는 49개 중 16개가 이 단위로 나누어떨어지지 않았습니다. 조이 오티즈는 연감에서 81만 달러, FanGraphs와 Salary Sport에서 79만 400달러입니다. 채드 패트릭은 각각 78만 2,500달러와 79만 6,400달러입니다. 반올림이나 전재 여부를 판단할 근거는 부족합니다.",
+              [
+                4,
+                22,
+                21,
+                1
+              ]
+            ],
+            [
+              "같은 선수의 2022년 표에서도 차이가 납니다",
+              "배지환의 첫 MLB 등록은 2022년 9월 23일입니다. 그해 연감은 70만 달러, Salary Sport의 현금 합계는 4만 6,152달러로 기록했습니다. 이처럼 열마다 기준이 다를 수 있어 연감의 2026년 금액을 그대로 실제 수령액으로 읽기 어렵습니다.",
+              [
+                8,
+                3,
+                10
+              ]
+            ],
+            [
+              "78만 달러도 계약서로 확인되지 않았습니다",
+              "Salary Sport의 밀워키 기본급, Legends Deck의 연봉과 Spotrac을 인용한 CapLine의 연봉은 78만 달러입니다. 단체협약상 2026년 MLB 최저액과 같습니다. 이 숫자가 실제로 계약한 요율인지, 자료 제공자가 최저액을 적용했는지는 밝히지 않았습니다. 마이너 체류를 근거로 임의로 급여를 줄이지 않았습니다.",
               [
                 1,
                 2,
                 9,
-                5,
-                10,
-                3,
-                4
+                5
               ]
             ],
             [
-              "밀워키는 8월 15일에 지명할당했습니다",
-              "8월 9일 마이너 계약 당일에 MLB 계약이 등록됐습니다. 15일 지명할당으로 40인 명단에서 빠졌고 19일 트리플A 내슈빌로 이관됐습니다. 밀워키가 공시한 이동 날짜만으로 급여 지급 일수나 마이너 요율은 알 수 없습니다.",
+              "등록과 지명할당, 그리고 두 장부의 분류",
+              "8월 9일 마이너 계약 당일에 MLB 계약이 등록됐습니다. 15일 지명할당으로 40인 명단에서 빠졌고 19일 트리플A 내슈빌로 이관됐습니다. Salary Sport는 현역 항목에 조정액 20만 4,379달러를, Legends Deck은 마이너 항목에 구단 부담액 4만 7,059달러를 기록했습니다. 두 장부의 금액은 합산하지 않습니다.",
               [
                 0,
                 7,
-                8
+                8,
+                1,
+                2
               ]
             ],
             [
-              "조정액 20만 4,379달러는 어떻게 나올까?",
-              "Salary Sport 현역 표의 금액을 역산했습니다. MLB 일정상 3월 25일부터 9월 27일까지는 187일입니다. 78만 달러를 187로 나누고 달러 단위로 반올림하면 4,171달러입니다. 8월 9일과 9월 27일의 날짜 차이인 49를 곱하면 정확히 204,379달러입니다. 하루 먼저 등록된 Lyon Richardson의 같은 표 금액도 4,171달러 × 50 = 208,550달러입니다. 두 계산 모두 지명할당 이후까지 포함합니다. 이는 공개 수치를 재현한 계산이며 장부 작성자가 밝힌 공식이나 실제 유급 일수로 확정할 수 없습니다.",
+              "20만 4,379달러를 검산하면",
+              "3월 25일부터 9월 27일까지 187일을 기준으로 78만 달러를 나눠 반올림한 하루 4,171달러에 8월 9일과 9월 27일의 날짜 차이인 49를 곱하면 204,379달러입니다. 하루 먼저 등록된 동료 Lyon Richardson의 장부액도 4,171달러 × 50 = 208,550달러입니다. 두 계산은 지명할당 이후까지 포함합니다. 장부 금액을 산술적으로 재현했을 뿐 공식 계산법이나 유급 일수는 확인되지 않았습니다.",
               [
                 1,
                 0,
                 6
               ]
-            ],
-            [
-              "마이너 항목에서는 4만 7,059달러입니다",
-              "Legends Deck은 연봉과 구단 부담분을 별도 열로 두고 배지환의 조정액을 마이너 항목에 반영했습니다. 개인별 산식은 제시하지 않았습니다. 두 장부의 조정액을 더하거나 어느 쪽을 실제 수령액으로 간주하지 않았습니다.",
-              [
-                2
-              ]
-            ],
-            [
-              "계약 요율과 실수령액은 미확인입니다",
-              "등록 기간에 따른 조정으로는 두 자료가 연봉 칸에 적은 12만 달러 차이가 풀리지 않습니다. 78만 달러를 기본급, 90만 달러를 승격 시 요율로 구분하거나 차액을 보너스로 볼 근거도 없습니다. 어느 한쪽의 오기인지, 최저액을 대신 넣었는지도 확인되지 않았습니다.",
-              [
-                0,
-                3,
-                5
-              ]
             ]
           ]
+        },
+        "trace": {
+          "note": "Baseball Almanac의 개인·구단 표는 서로 연결된 같은 연감의 기록이다. 두 곳에 실린 90만 달러에는 출처나 산식이 없고, 범례와 다른 사례도 있다. 78만 달러와의 차이가 계약 조건 때문인지 입력 오류인지는 미확인이다. 조정액은 별도로 표시했다.",
+          "previousNote": "두 장부가 연봉을 78만 달러로 적었지만 Salary Sport는 현역, Legends Deck은 마이너 항목에 넣었고 조정액도 서로 다르다. 밀워키는 8월 9일 계약을 등록하고 15일 지명할당했다. 연감의 90만 달러도 연간액이다. 12만 달러 차이를 설명할 계약 조항이나 정정 공지는 확인되지 않았다."
         }
       }
     ],

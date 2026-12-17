@@ -150,3 +150,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .salary-case a{text-underline-offset:3px}
 @media(max-width:800px){.salary-case>div{grid-template-columns:1fr;padding:0 14px 16px}.salary-case summary{padding:13px 14px}.check-round a{font-size:.85rem}}
 
+
+.trace-prev{font-size:.86rem;margin-top:8px;color:var(--muted)}.trace-prev summary{color:var(--pine);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.money-table.trace td:last-child{width:23%}.money-table.trace thead th:nth-child(3){min-width:230px}.salary-case>div>section:last-child:nth-of-type(even){grid-column:auto}.salary-case section p{word-break:keep-all;overflow-wrap:anywhere}
+@media(min-width:960px){.money-table.trace td:has(.money-line){width:28%;min-width:240px}}@media(max-width:580px){.check-round{column-gap:14px;row-gap:3px}.check-round a{font-size:.8rem}.money-table.trace td:last-child{width:100%}}
