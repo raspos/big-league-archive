@@ -73,7 +73,7 @@
     main().innerHTML=`<section class="shell page"><a class="back" href="#players/minors">선수 도감</a><div class="profile-top">
       <div><div class="eng">${h(p.en)}</div><h1 class="profile-title">${h(p.name)}</h1><b>${h(p.position)}</b>${p.aliases?.length?`<p class="note">다른 이름 · ${h(p.aliases.join(' · '))}</p>`:''}<p class="note">마이너리그 출전·MLB 미출전</p></div>
       <div class="year-box"><span>MINOR LEAGUE</span><strong>${h(span(p))}</strong><small>확인한 시즌 · ${h(levels(p))}</small></div></div>
-      ${farmTables(p)}</section>`;
+      ${window.playerBio(p)}${farmTables(p)}</section>`;
   }
   function register(){
     const {h,stats,pageHead,searchMatches}=get(),list=verified();
