@@ -20,7 +20,19 @@
 
 ## 실행과 구성
 
-별도 빌드 없이 `dist/index.html`을 열 수 있습니다. Cloudflare의 정적 자산 배포 설정은 `wrangler.jsonc`에 있습니다. 배포 대상은 `dist` 폴더입니다. 배포 권한이 있는 계정으로 프로젝트 루트에서 `npx wrangler deploy`를 실행합니다.
+별도 빌드 없이 `dist/index.html`을 열 수 있습니다. 방문 카운터까지 시험하려면 프로젝트 루트에서 `npx wrangler dev --local`을 실행합니다. 배포 권한이 있는 계정으로 `npx wrangler deploy`를 실행하면 `wrangler.jsonc` 설정에 따라 정적 파일과 방문 집계 Worker가 함께 배포됩니다.
+
+### 방문 집계
+
+하단에는 한국 시간 기준 오늘 방문과 설치 이후 누적 방문을 표시합니다. 같은 브라우저는 하루 한 번만 집계합니다. 방문자가 저장소를 지우거나 기기를 바꾸면 같은 사람도 다시 집계될 수 있습니다. 브라우저 저장소를 쓸 수 없는 경우에는 조회만 합니다.
+
+`dist/visits.js`가 당일 임의 식별값을 만들고 `visitor-worker.js`가 단일 SQLite 기반 Durable Object에서 중복을 확인합니다. 카운터 DB에 IP 주소나 방문 경로를 저장하지 않습니다. 날짜별 중복 확인용 해시는 한국 시간 자정에 정리합니다. 조회 전용 `GET /api/visits`는 방문을 추가하지 않습니다. 통계를 확인할 수 없을 때는 카운터를 숨깁니다.
+
+### 기록 검증
+
+2026년 12월 17일 수록분을 기준으로 MLB 127개 시즌과 통산 30행을 대조했습니다. 최지만의 2020년 7월 26일 첫 우타석은 [MLB 타석 기록](https://www.mlb.com/gameday/630968/final/playbyplay)에 따라 3회말로 정정했습니다. 양현종의 텍사스 등번호는 [2021년 MLB 데뷔전 명단](https://statsapi.mlb.com/api/v1/game/634377/boxscore)에서 확인한 36번을 적용했습니다. [자료와 수록 기준](https://mlb.databrew.co.kr/#sources)에 검증 범위와 한계를 적었습니다.
+
+### 자료 파일
 
 - `salary.js` 하나로 장부와 상세, 비교표를 표시합니다. `before`는 첫 판의 표시액이고 `review`는 첫 검증 전의 표시 정보입니다. followup은 두 번째 조사 전의 표시 정보입니다. trace에는 세 번째 조사의 근거를 담았습니다. 미확인 금액은 `null`입니다.
 - `early.js`, `later.js`, `stats.js`, `minors.js`는 선수 소개와 성적을 담습니다.

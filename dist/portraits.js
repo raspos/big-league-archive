@@ -183,7 +183,7 @@ window.PORTRAITS = {
     "file": "ink-yanghy01",
     "year": 2021,
     "club": "TEX",
-    "no": 68,
+    "no": 36,
     "scene": "투구 전 안경을 고쳐 쓰는 순간",
     "hand": "좌투좌타",
     "ref": "https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_auto:best/v1/people/660365/headshot/67/current"

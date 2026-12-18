@@ -301,3 +301,19 @@ body{letter-spacing:-.018em;text-rendering:optimizeLegibility}
 }
 @media print{.gallery-controls,.time-picks,.time-toolbar{display:none}.scene{break-inside:avoid}.year-group>h2{position:static}.shell{width:100%}}
 
+/* Shared visit totals, one calendar day in Korea per browser. */
+.visits:not([hidden]){display:flex;align-items:center;gap:15px;color:#d4ddcf;font-size:.8125rem;white-space:nowrap}
+.visits span{display:flex;align-items:center;line-height:1;gap:8px}
+.visits span+span{border-left:1px solid #46685c;padding-left:15px}
+.visits b{font:700 1.22rem/1 var(--num);color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.025em}
+.foot-inner{flex-wrap:wrap;row-gap:16px;padding-block:24px}
+@media(max-width:1130px){
+  .foot-inner .foot-right{width:100%}
+  .foot-inner{min-height:0}
+}
+@media(max-width:760px){
+  .foot-inner .foot-right{gap:10px 17px}
+  .foot-inner .foot-right>span{display:none}
+  .visits:not([hidden]){padding-block:5px}
+}
+@media(max-width:400px){.visits:not([hidden]){gap:10px}.visits span+span{padding-left:10px}.visits b{font-size:1.08rem}}
