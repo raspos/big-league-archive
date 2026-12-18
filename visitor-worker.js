@@ -73,7 +73,16 @@ export default {
     }
     try {
       const stats = await env.VISITS.getByName("archive").record(day,digest);
-      return reply(stats);
+      const response = reply(stats);
+      // The databrew hub can display these totals without submitting a visit.
+      if (request.method === "GET") {
+        const origin = request.headers.get("Origin");
+        response.headers.set("Vary", "Origin");
+        if (origin === "https://databrew.co.kr" || origin === "https://www.databrew.co.kr") {
+          response.headers.set("Access-Control-Allow-Origin", origin);
+        }
+      }
+      return response;
     } catch {
       return reply({error:"unavailable"},503);
     }
