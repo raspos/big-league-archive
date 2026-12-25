@@ -1,0 +1,10 @@
+body .source-note{border-top:1px solid currentColor;margin-top:1rem;padding:1rem 0 1.4rem;font-size:14px;line-height:1.7;word-break:keep-all;font-variant-numeric:tabular-nums}
+body .source-note h2{font:inherit;font-size:18px;font-weight:700;margin:0}
+body .source-note p{margin:.65rem 0}
+body .source-note a{text-underline-offset:3px;text-decoration:underline}
+body .source-note div[tabindex]{overflow:auto}
+body .source-note table{width:100%;border-collapse:collapse;color:inherit;font-size:inherit;white-space:nowrap}
+body .source-note caption{padding:.5rem 0;text-align:left}
+body .source-note :is(th,td){text-align:right;padding:.45rem;border-bottom:1px solid currentColor;color:inherit;background:transparent}
+body .source-note tr>:first-child{text-align:left;padding-left:0}
+body .source-note tr>:last-child{padding-right:0}

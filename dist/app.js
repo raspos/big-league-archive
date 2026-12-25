@@ -167,6 +167,8 @@
       main.querySelector(nextFocus)?.focus({preventScroll:true});
     }
     main.dataset.route=route;
+    const note=document.querySelector('.source-note');
+    if(note) note.hidden=bits.join('/')!==(document.body.dataset.start||'home');
     if(route==='history'&&prev==='history'&&window.scrollY<main.querySelector('.time-toolbar').offsetTop)return;
     if(route==='player'&&prev==='player'&&main.dataset.player===bits[1])main.querySelector('.tabs')?.scrollIntoView({block:'start'});else window.scrollTo({top:0,behavior:'instant'});
     main.dataset.player=bits[1]||'';

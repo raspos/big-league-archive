@@ -31,6 +31,7 @@
 <link rel="canonical" href="https://mlb.databrew.co.kr/salary-trace">
 <meta name="robots" content="max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"한국인 메이저리거 연봉 17건 원출처 추적 | 빅리그 아카이브","description":"배지환 연봉 관련 연감과 원장, 서재응과 백차승의 시즌 급여 등 연봉 기록 17건의 근거를 추적했습니다.","url":"https://mlb.databrew.co.kr/salary-trace","image":"https://mlb.databrew.co.kr/assets/share-park61-v1.jpg","inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"databrew","url":"https://databrew.co.kr/"}}</script>
+<link rel="stylesheet" href="./source-note.css">
 </head>
 <body data-start="salary/trace">
 <a class="skip" href="#main">본문으로 이동</a>
@@ -39,7 +40,22 @@
 <nav aria-label="주요 메뉴"><a href="#home" data-page="home">홈</a><a href="#players" data-page="players">선수 도감</a><a href="#records" data-page="records">기록실</a><a href="#salary" data-page="salary">연봉 장부</a><a href="#history" data-page="history">역사 연표</a></nav>
 <button type="button" id="search-open" class="search-open" aria-label="선수 검색 열기" title="선수 검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>선수 검색</span><kbd>/</kbd></button>
 </div></header>
-<main id="main" tabindex="-1"></main>
+<main><div id="main" tabindex="-1"></div>
+<section class="shell source-note">
+<h2 data-question>연봉 자료 17건을 원출처까지 추적해 무엇을 확인했나?</h2>
+<p data-answer>MLB 등록 요율을 확인한 기록은 1건입니다. 나머지 16건은 원출처를 대조한 뒤에도 확정할 근거가 부족했습니다.</p>
+<div tabindex="0" role="region" aria-label="빅리그 아카이브 · 2026-12-17 기준"><table>
+<caption>빅리그 아카이브 · 2026-12-17 기준</caption>
+<thead><tr><th scope="col">원출처 추적 판정</th><th scope="col">선수·시즌</th></tr></thead>
+<tbody>
+<tr><th scope="row">MLB 등록 요율 확인</th><td>1건</td></tr>
+<tr><th scope="row">미확인 유지</th><td>16건</td></tr>
+</tbody>
+</table></div>
+<p>집계 기준 · 구단별 연감과 원장에 적힌 금액의 정의를 대조했습니다. 자료들이 원출처를 공유할 수 있어 금액이 같아도 독립 검증에는 한계가 있습니다.</p>
+<p><a data-source href="./salary-trace.csv" download>원자료 · 판정 근거 CSV</a> · <a href="./records">통산 기록 표</a> · 작성 <a href="https://databrew.co.kr/author/">databrew</a> · <a href="https://github.com/raspos/big-league-archive/commits/main/dist/salary-trace.html">수정 이력</a></p>
+</section>
+</main>
 <noscript><section class="shell page"><h1>코리안 메이저리거</h1><p>선수 도감과 연봉 장부를 보려면 자바스크립트를 켜주세요.</p><a href="https://www.baseball-reference.com/bio/South-Korea_born.shtml">Baseball-Reference 한국 출생 선수 기록</a></section></noscript>
 <footer><div class="shell foot-inner"><a href="#home" class="brand"><img src="./assets/mark.svg" width="28" height="28" alt=""><span>빅리그 아카이브</span></a>
 <div class="visits" id="visits" hidden aria-label="한국 시간 기준 방문 수"><span>오늘 방문 <b data-visits="today"></b></span><span>누적 방문 <b data-visits="total"></b></span></div>
