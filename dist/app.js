@@ -143,6 +143,7 @@
       <p>최지만의 2020년 7월 26일 첫 우타석 삼진을 4회에서 3회말로 바로잡았습니다. <a href="https://www.mlb.com/gameday/630968/final/playbyplay" target="_blank" rel="noopener noreferrer">MLB 타석별 기록</a> · 양현종의 2021년 텍사스 등번호는 스프링캠프에서 68번, 정규시즌에서 36번이었습니다. 헌정화 설명에는 정규시즌 번호를 적었습니다. <a href="https://www.yna.co.kr/view/AKR20210427013551007" target="_blank" rel="noopener noreferrer">연합뉴스 등번호 보도</a></p>
       <h2>방문 수 집계</h2><p>한국 시간 자정부터 같은 브라우저는 하루에 한 번 셉니다. 누적 방문은 집계를 시작한 날부터 매일의 방문 수를 더한 값입니다. 브라우저 저장소에는 그날의 임의 식별값을 두며 다음 날 방문하면 새 값으로 바꿉니다. 중복 확인용 서버 기록은 하루가 끝나면 지웁니다. 저장소를 차단한 브라우저는 집계에서 빠지며, 저장소를 지우거나 다른 기기를 쓰면 별도로 집계될 수 있습니다.</p><h2>헌정 일러스트</h2><p>선수 사진과 유니폼 자료를 참고해 AI로 만든 판화풍 헌정화입니다. 표정과 자세, 배경은 장면을 해석한 묘사입니다. 그림에 등번호가 보이지 않는 경우에도 기준 시즌의 등번호를 함께 적었습니다.</p><p><a href="#sheet">30인 검수 시트와 개별 자료</a></p></div></div>`;
   }
+  const entryTitle=document.title;
   function render(){
     const bits=(location.hash.slice(1)||document.body.dataset.start||'home').split('/');
     if(bits[0]==='main'){main.focus();return}
@@ -157,7 +158,7 @@
     if(route==='history'){historyPage(bits[1],bits[2]);const current=players.find(p=>String(p.id)===bits[1]);if(current)title=current.name+' · 역사 연표'}
     if(route==='sources')sources();
     if(route==='player'){const p=allPlayers.find(p=>String(p.id)===bits[1]);if(p){if(p.only)dir.farmProfile(p);else profile(p,bits[2]);title=p.name}else{dir.browse();title=pageNames.players}}
-    document.title=`${title} | 빅리그 아카이브`;
+    document.title=!location.hash||(!document.body.dataset.start&&route==='home')?entryTitle:`${title} | 빅리그 아카이브`;
     document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page===(['player','minors','sheet'].includes(route)?'players':route))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     main.querySelectorAll('.tabs a.active').forEach(a=>a.setAttribute('aria-current','page'));
     if(prev==='history'&&route==='history'){
